@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { afterAll, afterEach, beforeAll } from 'vitest';
+import '../../src/models/index.js'; // registers every model so its indexes get built
 
 /** One in-memory MongoDB per test file; collections are emptied after each test. */
 export function useTestDb({ clearAfterEach = true } = {}) {

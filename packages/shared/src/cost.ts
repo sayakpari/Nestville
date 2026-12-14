@@ -6,14 +6,14 @@
 export const METERED_UNITS_PER_MONTH = 60;
 
 export interface CostInput {
-  occupancy?: { sharing: number; rent: number }[];
-  food?: { type?: string; chargeMonthly?: number } | null;
+  occupancy?: { sharing: number; rent: number }[] | null;
+  food?: { type?: string | null; chargeMonthly?: number | null } | null;
   utilities?: {
-    electricity?: 'included' | 'metered';
+    electricity?: string | null;
     ratePerUnit?: number | null;
-    inverterBackup?: boolean;
+    inverterBackup?: boolean | null;
     inverterCharge?: number | null;
-    wifi?: boolean;
+    wifi?: boolean | null;
     wifiCharge?: number | null;
   } | null;
   maintenanceMonthly?: number | null;

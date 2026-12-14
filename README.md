@@ -54,3 +54,8 @@ npm run dev          # API on http://localhost:4000, web on http://localhost:517
 - Juhi Kumari
 - Akash Kumar
 - Guide: Dr. Priyajit Biswas, Department of Computer Science and Business Systems, NSEC
+
+## To replace before launch
+
+- `apps/api/src/seed/assets/carousel/carousel-*.jpg`: photos copied from the legacy carousel (`images *.jpg`), used **only** as dev sample data. Their origin and licence are unknown; don't use them on a public site.
+- The seed's sample listings (`isSample: true`), dummy owner phone numbers and `@nestville.dev` accounts.

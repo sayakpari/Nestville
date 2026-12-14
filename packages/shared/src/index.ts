@@ -2,6 +2,7 @@ export * from './constants.js';
 export * from './health.js';
 export * from './cost.js';
 export * from './commute.js';
+export * from './geo.js';
 export * from './types.js';
 export * from './schemas/common.js';
 export * from './schemas/auth.js';

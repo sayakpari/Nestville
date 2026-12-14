@@ -13,6 +13,9 @@ const LoginPage = lazy(() => import('./pages/LoginPage'));
 const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
 const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
 const VerifyEmailPage = lazy(() => import('./pages/VerifyEmailPage'));
+const SearchPage = lazy(() => import('./pages/SearchPage'));
+const PropertyPage = lazy(() => import('./pages/PropertyPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
 
 export default function App() {
   return (
@@ -20,15 +23,15 @@ export default function App() {
       <Route element={<RootLayout />}>
         <Route index element={<HomePage />} />
         <Route path="about" element={<AboutPage />} />
-        <Route path="contact" element={<PlaceholderPage title="Contact Us" />} />
+        <Route path="contact" element={<ContactPage />} />
         <Route path="terms" element={<PlaceholderPage title="Terms & Conditions" />} />
         <Route path="privacy" element={<PlaceholderPage title="Privacy Policy" />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="forgot-password" element={<ForgotPasswordPage />} />
         <Route path="reset-password" element={<ResetPasswordPage />} />
         <Route path="verify-email" element={<VerifyEmailPage />} />
-        <Route path="search" element={<PlaceholderPage title="Search" />} />
-        <Route path="property/:id" element={<PlaceholderPage title="Property" />} />
+        <Route path="search" element={<SearchPage />} />
+        <Route path="property/:id" element={<PropertyPage />} />
         <Route path="list-property" element={<PlaceholderPage title="List your property" />} />
         <Route
           path="me"

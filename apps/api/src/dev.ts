@@ -39,5 +39,7 @@ console.log(`Database: ${db.label}`);
 await startServer(db.uri);
 if (db.seed) {
   const { seedDatabase } = await import('./seed/index.js');
-  await seedDatabase({ log: console.log });
+  await seedDatabase({ log: console.log }).catch((err: unknown) => {
+    console.error('Seeding failed; the API keeps running with whatever data exists.', err);
+  });
 }

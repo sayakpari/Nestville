@@ -8,6 +8,11 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { healthRouter } from './routes/health.js';
 import { authRouter } from './routes/auth.js';
 import { meRouter } from './routes/me.js';
+import { propertiesRouter } from './routes/properties.js';
+import { institutionsRouter } from './routes/institutions.js';
+import { contactRouter } from './routes/contact.js';
+import { ownerRouter } from './routes/owner.js';
+import path from 'node:path';
 import { authenticate } from './middleware/auth.js';
 
 export function createApp() {
@@ -17,7 +22,8 @@ export function createApp() {
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
 
-  app.use(helmet());
+  // Images are served same-origin via the proxy; allow cross-origin reads for direct API use.
+  app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
   app.use(
     cors({
       origin: env.CLIENT_URL.split(',').map((o) => o.trim()),
@@ -28,11 +34,26 @@ export function createApp() {
   app.use(cookieParser());
   app.use(sanitizeInput);
 
+  // LocalStorage uploads (Cloudinary URLs are absolute and never hit this).
+  app.use(
+    '/uploads',
+    express.static(path.resolve(env.UPLOAD_DIR), {
+      maxAge: '30d',
+      immutable: true,
+      fallthrough: false,
+      dotfiles: 'deny',
+    }),
+  );
+
   const api = express.Router();
   api.use(authenticate);
   api.use('/health', healthRouter);
   api.use('/auth', authRouter);
   api.use('/me', meRouter);
+  api.use('/institutions', institutionsRouter);
+  api.use('/properties', propertiesRouter);
+  api.use('/contact', contactRouter);
+  api.use('/owner', ownerRouter);
   app.use('/api/v1', api);
 
   app.use(notFoundHandler);

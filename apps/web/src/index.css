@@ -12,3 +12,32 @@
     }
   }
 }
+
+/* Map pins (Leaflet divIcons) */
+.nv-price-pin {
+  display: inline-flex;
+  min-width: 56px;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  background: #7e22ce;
+  padding: 2px 8px;
+  font:
+    600 12px/20px system-ui,
+    sans-serif;
+  color: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  white-space: nowrap;
+}
+.nv-college-pin {
+  display: flex;
+  height: 36px;
+  width: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 3px solid #fff;
+  background: #db2777;
+  font-size: 18px;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.4);
+}

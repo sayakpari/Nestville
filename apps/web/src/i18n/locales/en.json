@@ -57,11 +57,17 @@
     "pleaseWait": "Please wait…",
     "waking": "Waking up the server… the first load can take up to a minute.",
     "loadError": "Could not load. Please try again.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "optional": "optional",
+    "close": "Close"
   },
   "home": {
     "heroTitle": "Find your best PG rooms rentals",
-    "heroSubtitle": "Broker-free messes, PGs and flats near your college or office."
+    "heroSubtitle": "Broker-free messes, PGs and flats near your college or office.",
+    "popularNear": "Popular near",
+    "recentTitle": "Recents PG & Rooms Availability",
+    "noListings": "No listings yet. Check back soon!",
+    "seeAll": "See all places"
   },
   "auth": {
     "tabs": "Login or sign up",
@@ -111,6 +117,306 @@
   },
   "search": {
     "college": "College",
-    "office": "Office"
+    "office": "Office",
+    "whereLabel": "Where do you want to stay?",
+    "near": "Near college or office",
+    "place": "Area or locality",
+    "summaryNear_one": "{{count}} place within {{km}} of {{place}}",
+    "summaryNear_other": "{{count}} places within {{km}} of {{place}}",
+    "summaryQuery_one": "{{count}} place for “{{q}}”",
+    "summaryQuery_other": "{{count}} places for “{{q}}”",
+    "summaryAll_one": "{{count}} place",
+    "summaryAll_other": "{{count}} places",
+    "sortBy": "Sort by",
+    "view": "View",
+    "list": "List",
+    "map": "Map",
+    "mapNote": "Pins show the approximate area, not the exact building.",
+    "emptyTitle": "No places match your search",
+    "emptyNear": "Try a bigger distance or fewer filters.",
+    "emptyText": "Try another area, or remove some filters.",
+    "pagination": "Pages",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{pages}}"
+  },
+  "hero": {
+    "formLabel": "Find a place to stay",
+    "role": "Select Role",
+    "roles": {
+      "student": "Student",
+      "professional": "Working Professional",
+      "other": "Other"
+    },
+    "details": "Enter Details",
+    "orgPlaceholder": "Name of the organization",
+    "officePlaceholder": "Name of your office or college",
+    "gender": "Select Gender",
+    "genders": {
+      "any": "Any",
+      "male": "Male",
+      "female": "Female",
+      "other": "Other"
+    },
+    "place": "Find your Best Places",
+    "placePlaceholder": "Find Your Places here...",
+    "submit": "Search here!"
+  },
+  "card": {
+    "save": "Save {{title}}",
+    "unsave": "Remove {{title}} from saved",
+    "photoAlt": "{{title}}, photo {{n}} of {{total}}",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "guestFavourite": "Guest favourite",
+    "verified": "Verified",
+    "new": "New",
+    "sample": "Sample listing",
+    "approx": "approx.",
+    "perMonth": "/month",
+    "perMonthShort": "/mo",
+    "allIn": "all-in {{amount}}",
+    "brokerFree": "Broker-free",
+    "rating": "Rated {{rating}} out of 5 from {{count}} reviews"
+  },
+  "commute": {
+    "walk": "{{minutes}} min walk",
+    "auto-bus": "{{minutes}} min by auto/bus",
+    "metro": "{{minutes}} min by metro"
+  },
+  "type": {
+    "mess": "Mess",
+    "pg": "PG",
+    "flat": "Flat",
+    "other": "Others"
+  },
+  "gender": {
+    "male": "Boys",
+    "female": "Girls",
+    "any": "Anyone"
+  },
+  "space": {
+    "entire": "Entire place",
+    "room": "Private room",
+    "shared": "Shared room"
+  },
+  "sharing": {
+    "n_one": "Single room",
+    "n_other": "{{count}} sharing"
+  },
+  "status": {
+    "draft": "Draft",
+    "pending": "Awaiting approval",
+    "live": "Live",
+    "paused": "Paused",
+    "rejected": "Rejected"
+  },
+  "security": {
+    "cctv": "CCTV",
+    "guard": "Security guard",
+    "gatedEntry": "Gated entry",
+    "biometricEntry": "Biometric entry",
+    "femaleCaretaker": "Female caretaker",
+    "fireExit": "Fire exit"
+  },
+  "amenity": {
+    "ac": "AC",
+    "wifi": "Wi-Fi",
+    "washing-machine": "Washing machine",
+    "fridge": "Fridge",
+    "geyser": "Geyser",
+    "attached-bathroom": "Attached bathroom",
+    "parking": "Parking",
+    "housekeeping": "Housekeeping",
+    "tv": "TV",
+    "study-table": "Study table",
+    "wardrobe": "Wardrobe",
+    "lift": "Lift",
+    "power-backup": "Power backup",
+    "ro-water": "RO drinking water"
+  },
+  "highlight": {
+    "peaceful": "Peaceful",
+    "near-college": "Near college",
+    "budget-friendly": "Budget-friendly",
+    "spacious": "Spacious",
+    "well-connected": "Well connected",
+    "homely-food": "Homely food",
+    "women-safe": "Safe for women",
+    "furnished": "Furnished"
+  },
+  "nearby": {
+    "clinic": "Clinic",
+    "pharmacy": "Pharmacy",
+    "market": "Market",
+    "grocery": "Grocery",
+    "metro": "Metro",
+    "bus": "Bus",
+    "auto": "Auto stand"
+  },
+  "basics": {
+    "guests": "Guests",
+    "bedrooms": "Bedrooms",
+    "beds": "Beds",
+    "bathrooms": "Bathrooms"
+  },
+  "food": {
+    "none": "No food provided.",
+    "veg": "Vegetarian",
+    "both": "Veg & non-veg",
+    "summary": "{{kind}}, {{meals}} meals a day, {{amount}} a month."
+  },
+  "utilities": {
+    "electricityIncluded": "Electricity included in rent",
+    "electricityMetered": "Electricity by meter at ₹{{rate}}/unit",
+    "inverter": "Inverter backup",
+    "wifi": "Wi-Fi",
+    "water": "24×7 water"
+  },
+  "rules": {
+    "closing": "Gate closes",
+    "noCurfew": "No curfew",
+    "visitorsLabel": "Visitors",
+    "visitors": {
+      "none": "Not allowed",
+      "daytime": "Daytime only",
+      "family-only": "Family only",
+      "any": "Allowed"
+    },
+    "overnightGuests": "Overnight guests",
+    "smoking": "Smoking",
+    "alcohol": "Alcohol",
+    "quietHours": "Quiet hours"
+  },
+  "cost": {
+    "title": "Real monthly cost",
+    "forSharing": "Room type",
+    "rent": "Rent",
+    "food": "Food",
+    "electricity": "Electricity",
+    "electricityNote": "Estimated at {{units}} units × ₹{{rate}}",
+    "inverter": "Inverter",
+    "wifi": "Wi-Fi",
+    "maintenance": "Maintenance",
+    "total": "Total per month",
+    "included": "Included",
+    "notProvided": "Not provided",
+    "none": "None"
+  },
+  "sort": {
+    "distance": "Nearest first",
+    "cost": "Lowest monthly cost",
+    "rentAsc": "Rent: low to high",
+    "rentDesc": "Rent: high to low",
+    "rating": "Top rated",
+    "newest": "Newest"
+  },
+  "filters": {
+    "title": "Filters",
+    "clear": "Clear all",
+    "show": "Show results",
+    "type": "Property type",
+    "anyType": "Any type",
+    "gender": "Who can stay",
+    "anyone": "Anyone",
+    "forGirls": "Girls (and mixed)",
+    "forBoys": "Boys (and mixed)",
+    "budget": "All-in monthly budget",
+    "budgetMax": "Up to",
+    "budgetHint": "Rent + food + electricity + extras.",
+    "rent": "Rent",
+    "min": "Min",
+    "max": "Max",
+    "distance": "Distance",
+    "withinKm": "Within {{km}} km",
+    "sharing": "Sharing",
+    "anySharing": "Any",
+    "food": "Food",
+    "foodAny": "Doesn't matter",
+    "foodIncluded": "Food included",
+    "foodVeg": "Veg food",
+    "mustHaves": "Must-haves",
+    "lateClosing": "Gate open till 10:30 pm or later",
+    "verifiedOnly": "Verified listings only"
+  },
+  "slider": {
+    "title": "Why Nestville",
+    "prev": "Previous slides",
+    "next": "Next slides",
+    "brokerFree": {
+      "title": "No brokers, no brokerage",
+      "text": "Talk to owners directly."
+    },
+    "mess": {
+      "title": "Messes near your college",
+      "text": "Home food on a student budget."
+    },
+    "realCost": {
+      "title": "Know the real monthly cost",
+      "text": "Rent, food, electricity and extras."
+    },
+    "pg": {
+      "title": "PGs for girls and boys",
+      "text": "Filter by caretaker, CCTV and gate time."
+    },
+    "tours": {
+      "title": "See it before you visit",
+      "text": "Photos, 360° tours and videos."
+    },
+    "flat": {
+      "title": "Flats for professionals",
+      "text": "Near Sector V and beyond."
+    }
+  },
+  "contact": {
+    "title": "It’s Easy to Find Us",
+    "intro": "At Nestville, we believe that your perfect living space should never be hard to find. Whether you're a student new to the city or a working professional looking for a hassle-free move, our platform is designed to guide you every step of the way.",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "formNote": "Send us a message with this form and the team will get back to you by email.",
+    "name": "Name",
+    "mobile": "Mobile",
+    "city": "City",
+    "message": "Message",
+    "send": "Send",
+    "sent": "Thanks! Your message has been sent."
+  },
+  "gallery": {
+    "carousel": "carousel",
+    "show": "Show photo {{n}}"
+  },
+  "property": {
+    "notFound": "This listing isn't available",
+    "notFoundText": "It may have been removed or paused by the owner.",
+    "backToSearch": "Back to search",
+    "back": "Back",
+    "breadcrumb": "Breadcrumb",
+    "reviews_one": "{{count}} review",
+    "reviews_other": "{{count}} reviews",
+    "about": "About this place",
+    "prices": "Rent and availability",
+    "sharing": "Room",
+    "rent": "Rent",
+    "deposit": "Deposit",
+    "bedsFree": "Beds free",
+    "full": "Full",
+    "wholePlace": "Whole place",
+    "rulesTitle": "House rules",
+    "safety": "Safety & security",
+    "living": "Food, power and amenities",
+    "food": "Food",
+    "power": "Electricity & internet",
+    "amenities": "Amenities",
+    "where": "Location",
+    "addressHidden": "The full address is shared once the owner approves your agreement request.",
+    "distanceFrom": "{{km}} approx. from {{place}}",
+    "nearby": "Nearby",
+    "from": "Rent from",
+    "listedBy": "Listed by",
+    "phoneHidden": "The owner's phone number appears after you send an enquiry.",
+    "manage": "Manage your listings",
+    "loginToEnquire": "Log in to enquire",
+    "enquirySoon": "Enquiries and agreement requests open in the next update."
   }
 }
