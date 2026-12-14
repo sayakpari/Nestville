@@ -97,3 +97,12 @@ Newest phase at the bottom.
 | Owner dashboard | Tabs: My listings, Stats (Phase 6 adds Enquiries and Agreements). Inline "beds free" edit, Pause / Resume / Fix & resubmit / Delete. "Agreement requests" counts only open (`requested`) ones.                                           |
 | E2E             | Playwright (`apps/web/playwright.config.ts`, `npm run test:e2e -w @nestville/web`) starts the API with an in-memory DB and the Vite app; uses installed Edge locally because Smart App Control blocks Playwright's Chromium.             |
 | Stock image     | `flat.jpg` from the legacy zip shows a Getty Images watermark; listed under "To replace before launch" in the README.                                                                                                                    |
+
+## Phase 5 — 360° tour, video, commute, map
+
+| Topic   | Decision                                                                                                                                                                                                                                                   |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 360°    | Pannellum 2.5.7, loaded only when "Open the 360° view" is pressed (own 57 KB chunk). Room tabs; keyboard arrows and +/− work when the viewer has focus.                                                                                                    |
+| Video   | Only YouTube/Vimeo links (shared `videoEmbed`). A thumbnail facade loads the player on click via `youtube-nocookie.com` / Vimeo `dnt=1`, in a sandboxed iframe. Phase 8 CSP must allow `i.ytimg.com`, `www.youtube-nocookie.com`, `player.vimeo.com`.      |
+| Commute | A "Commute to" select on the detail page sets `?near=`; the API recomputes distance and commute. The previous data stays on screen while loading. Straight-line estimate (walk ≤ 1.5 km, auto/bus, metro if a station is within 1 km), stated on the page. |
+| Map     | Lazy Leaflet map: 300 m circle while the address is hidden, exact marker once visible, dashed line to the chosen college.                                                                                                                                  |

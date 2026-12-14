@@ -1,4 +1,9 @@
-import type { Institution, PropertyCard } from '@nestville/shared';
+import {
+  costBreakdown,
+  type Institution,
+  type PropertyCard,
+  type PropertyDetail,
+} from '@nestville/shared';
 
 export const INSTITUTIONS: Institution[] = [
   {
@@ -52,4 +57,54 @@ export function sampleCard(over: Partial<PropertyCard> = {}): PropertyCard {
     createdAt: new Date().toISOString(),
     ...over,
   };
+}
+
+export function sampleDetail(over: Partial<PropertyDetail> = {}): PropertyDetail {
+  const base = sampleCard();
+  const d: Omit<PropertyDetail, 'costBreakdown'> = {
+    ...base,
+    description: 'A calm girls PG with home food, close to the college gate.',
+    highlights: ['women-safe'],
+    basics: { guests: 6, bedrooms: 3, beds: 6, bathrooms: 2 },
+    occupancy: [{ sharing: 2, rent: 3200, deposit: 3000, bedsAvailable: 2 }],
+    tour360: [],
+    videoUrl: null,
+    rules: {
+      closingTime: '22:00',
+      visitors: 'daytime',
+      overnightGuests: false,
+      smoking: false,
+      alcohol: false,
+      otherRules: [],
+    },
+    security: {
+      cctv: true,
+      guard: false,
+      gatedEntry: true,
+      biometricEntry: false,
+      femaleCaretaker: true,
+      fireExit: true,
+    },
+    utilities: { electricity: 'included', inverterBackup: true, wifi: true, water24x7: true },
+    food: { type: 'veg', mealsPerDay: 2, chargeMonthly: 1800 },
+    amenities: ['wifi'],
+    maintenanceMonthly: 0,
+    nearby: [],
+    views: 4,
+    owner: { id: 'o1', name: 'Ananya Ghosh', phone: null },
+    address: { locality: 'Garia', city: 'Kolkata' },
+    addressVisible: false,
+    nearestInstitutionId: 'i-nsec',
+    viewer: {
+      isOwner: false,
+      isAdmin: false,
+      saved: false,
+      hasEnquiry: false,
+      agreementId: null,
+      canReview: false,
+    },
+    updatedAt: new Date('2026-01-01').toISOString(),
+    ...over,
+  };
+  return { ...d, costBreakdown: costBreakdown(d), ...over } as PropertyDetail;
 }

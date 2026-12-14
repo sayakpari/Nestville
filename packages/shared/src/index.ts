@@ -9,3 +9,4 @@ export * from './schemas/auth.js';
 export * from './schemas/property.js';
 export * from './schemas/search.js';
 export * from './schemas/engagement.js';
+export * from './video.js';

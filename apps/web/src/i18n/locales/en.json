@@ -417,7 +417,14 @@
     "phoneHidden": "The owner's phone number appears after you send an enquiry.",
     "manage": "Manage your listings",
     "loginToEnquire": "Log in to enquire",
-    "enquirySoon": "Enquiries and agreement requests open in the next update."
+    "enquirySoon": "Enquiries and agreement requests open in the next update.",
+    "commuteTo": "Commute to",
+    "pickCollege": "Choose a college or office",
+    "viaMetro": "via {{station}} metro",
+    "commuteNote": "Straight-line estimate: walking up to 1.5 km, auto or bus beyond, metro when a station is within 1 km.",
+    "mapLabel": "Map of the area",
+    "mapApprox": "Approximate area (within about 300 m)",
+    "mapExact": "Exact location"
   },
   "listProperty": {
     "title": "List your property on Nestville and welcome tenants in on time!",
@@ -615,5 +622,22 @@
       "listing": "Listing",
       "status": "Status"
     }
+  },
+  "tour": {
+    "title": "360° view",
+    "open_one": "Open the 360° view",
+    "open_other": "Open the 360° views ({{count}} rooms)",
+    "rooms": "Rooms",
+    "room": "Room {{n}}",
+    "label": "360° view of {{room}}. Drag, or use the arrow keys, to look around.",
+    "loading": "Loading…",
+    "help": "Drag or use the arrow keys to look around; + and − zoom.",
+    "error": "This 360° image could not be loaded."
+  },
+  "video": {
+    "title": "Video walk-through",
+    "play": "Play the video of {{title}}",
+    "frameTitle": "Video of {{title}}",
+    "privacy": "loads only when you press play"
   }
 }

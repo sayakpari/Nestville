@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, lazy, useId, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -12,6 +12,10 @@ import {
 import { costBreakdown, type PropertyDetail } from '@nestville/shared';
 import PhotoGallery from '../components/property/PhotoGallery';
 import CostBreakdown from '../components/property/CostBreakdown';
+import VideoSection from '../components/property/VideoSection';
+
+const TourViewer = lazy(() => import('../components/property/TourViewer'));
+const LocationMap = lazy(() => import('../components/property/LocationMap'));
 import SaveButton from '../components/SaveButton';
 import PageLoader from '../components/PageLoader';
 import { useProperty } from '../hooks/useProperties';
@@ -81,9 +85,10 @@ export default function PropertyPage() {
 function PropertyView({ p }: { p: PropertyDetail }) {
   const { t } = useTranslation();
   const { data: institutions = [] } = useInstitutions();
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
+  const collegeSelectId = useId();
   const fromInst = institutions.find(
     (i) => i.id === (params.get('near') ?? p.nearestInstitutionId),
   );
@@ -162,6 +167,8 @@ function PropertyView({ p }: { p: PropertyDetail }) {
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
             <PhotoGallery photos={p.photos} title={p.title} />
+
+            {(p.tour360.length > 0 || p.videoUrl) && <MediaSection p={p} />}
 
             <section className={card} aria-labelledby="about-h">
               <h2 id="about-h" className={h2}>
@@ -378,12 +385,61 @@ function PropertyView({ p }: { p: PropertyDetail }) {
                   </span>
                 </p>
               )}
-              {fromInst && p.distanceKm !== null && (
-                <p className="mt-3 text-gray-800">
-                  {t('property.distanceFrom', { km: formatKm(p.distanceKm), place: fromInst.name })}
-                  {commute ? ` · ${commute}` : ''}
-                </p>
-              )}
+              <div className="mt-4 rounded-xl bg-purple-50 p-4">
+                <label
+                  htmlFor={collegeSelectId}
+                  className="block text-sm font-medium text-gray-800"
+                >
+                  {t('property.commuteTo')}
+                </label>
+                <select
+                  id={collegeSelectId}
+                  value={fromInst?.id ?? ''}
+                  onChange={(e) =>
+                    setParams(
+                      (prev) => {
+                        const next = new URLSearchParams(prev);
+                        if (e.target.value) next.set('near', e.target.value);
+                        else next.delete('near');
+                        return next;
+                      },
+                      { replace: true },
+                    )
+                  }
+                  className="mt-1 block min-h-11 w-full rounded-lg border border-gray-300 bg-white px-3 sm:max-w-md"
+                >
+                  {!fromInst && <option value="">{t('property.pickCollege')}</option>}
+                  {institutions.map((i) => (
+                    <option key={i.id} value={i.id}>
+                      {i.name}
+                    </option>
+                  ))}
+                </select>
+                {fromInst && p.distanceKm !== null && (
+                  <p className="mt-2 text-gray-800" aria-live="polite">
+                    {t('property.distanceFrom', {
+                      km: formatKm(p.distanceKm),
+                      place: fromInst.shortName,
+                    })}
+                    {commute ? ` · ${commute}` : ''}
+                    {p.commute?.via
+                      ? ` (${t('property.viaMetro', { station: p.commute.via })})`
+                      : ''}
+                  </p>
+                )}
+                <p className="mt-1 text-xs text-gray-600">{t('property.commuteNote')}</p>
+              </div>
+              <div className="mt-4">
+                <Suspense
+                  fallback={<div className="h-72 animate-pulse rounded-xl bg-purple-100" />}
+                >
+                  <LocationMap
+                    point={p.location}
+                    exact={p.addressVisible}
+                    college={fromInst ? { ...fromInst.location, name: fromInst.name } : null}
+                  />
+                </Suspense>
+              </div>
               {p.nearby.length > 0 && (
                 <>
                   <h3 className="mb-2 mt-5 font-semibold text-gray-900">{t('property.nearby')}</h3>
@@ -454,6 +510,50 @@ function PropertyView({ p }: { p: PropertyDetail }) {
 }
 
 /** Owner + actions. Enquiries and agreements are wired up in Phase 6. */
+function MediaSection({ p }: { p: PropertyDetail }) {
+  const { t } = useTranslation();
+  const [tourOpen, setTourOpen] = useState(false);
+  return (
+    <section className={card} aria-labelledby="media-h">
+      <h2 id="media-h" className={h2}>
+        {p.tour360.length > 0 ? t('tour.title') : t('video.title')}
+      </h2>
+      {p.tour360.length > 0 &&
+        (tourOpen ? (
+          <Suspense
+            fallback={<div className="h-72 animate-pulse rounded-xl bg-gray-800 sm:h-[26rem]" />}
+          >
+            <TourViewer tours={p.tour360} />
+          </Suspense>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setTourOpen(true)}
+            className="group relative flex h-56 w-full items-center justify-center overflow-hidden rounded-xl bg-gray-900"
+          >
+            <img
+              src={p.tour360[0]!.url}
+              alt=""
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover opacity-70"
+            />
+            <span className="relative rounded-full bg-purple-600 px-6 py-3 font-semibold text-white shadow-lg group-hover:bg-purple-700 group-focus-visible:ring-4 group-focus-visible:ring-white">
+              {t('tour.open', { count: p.tour360.length })}
+            </span>
+          </button>
+        ))}
+      {p.videoUrl && (
+        <div className={p.tour360.length > 0 ? 'mt-6' : ''}>
+          {p.tour360.length > 0 && (
+            <h3 className="mb-2 font-semibold text-gray-900">{t('video.title')}</h3>
+          )}
+          <VideoSection url={p.videoUrl} title={p.title} />
+        </div>
+      )}
+    </section>
+  );
+}
+
 function OwnerBox({ p }: { p: PropertyDetail }) {
   const { t } = useTranslation();
   const { user } = useAuth();

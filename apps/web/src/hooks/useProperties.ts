@@ -16,5 +16,7 @@ export function useProperty(id: string | undefined, near?: string | null) {
     queryKey: ['property', id, near ?? null],
     queryFn: () => api<PropertyDetail>(`/properties/${id}`, { query: near ? { near } : undefined }),
     enabled: Boolean(id),
+    // Keep showing the page while a different college's commute loads (same listing only).
+    placeholderData: (prev, prevQuery) => (prevQuery?.queryKey[1] === id ? prev : undefined),
   });
 }
