@@ -20,11 +20,14 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "seed": "npm run seed -w @nestville/api",
-    "prepare": "husky"
+    "prepare": "husky",
+    "e2e": "npm run e2e -w @nestville/web",
+    "clean": "rimraf apps/api/dist apps/web/dist apps/api/uploads apps/api/tmp"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react-hooks": "^7.1.1",
@@ -33,6 +36,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",
+    "rimraf": "^6.1.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0"
   },

@@ -12,3 +12,8 @@ test-results/
 *.tsbuildinfo
 # legacy reference: keep source, never node_modules
 legacy-frontend/node_modules/
+# runtime data
+apps/api/uploads/
+apps/api/tmp/
+uploads/
+tmp/

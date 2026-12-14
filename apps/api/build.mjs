@@ -9,7 +9,7 @@ const external = Object.keys(pkg.dependencies ?? {}).filter((d) => d !== '@nestv
 rmSync(new URL('./dist', import.meta.url), { recursive: true, force: true });
 
 await build({
-  entryPoints: { index: 'src/index.ts', seed: 'src/seed/index.ts' },
+  entryPoints: { index: 'src/index.ts', seed: 'src/seed/run.ts' },
   outdir: 'dist',
   bundle: true,
   platform: 'node',

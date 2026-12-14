@@ -4,7 +4,7 @@ import { ZodError } from 'zod';
 import { HttpError } from '../lib/httpError.js';
 import { isProd } from '../config/env.js';
 
-/** Consistent JSON error shape: { error: { code, message, details? } } */
+/** Consistent JSON error shape: { error: { code, message, fields? } } */
 export const notFoundHandler: RequestHandler = (req, _res, next) => {
   next(new HttpError(404, `Route ${req.method} ${req.path} not found`));
 };
@@ -15,14 +15,14 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
       error: {
         code: 'VALIDATION_ERROR',
         message: 'Some fields are invalid',
-        details: err.issues.map((i) => ({ path: i.path.join('.'), message: i.message })),
+        fields: err.issues.map((i) => ({ path: i.path.join('.'), message: i.message })),
       },
     });
     return;
   }
   if (err instanceof HttpError) {
     res.status(err.status).json({
-      error: { code: err.code, message: err.message, details: err.details },
+      error: { code: err.code, message: err.message, fields: err.fields },
     });
     return;
   }
@@ -35,7 +35,7 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
       error: {
         code: 'VALIDATION_ERROR',
         message: 'Some fields are invalid',
-        details: Object.values(err.errors).map((e) => ({ path: e.path, message: e.message })),
+        fields: Object.values(err.errors).map((e) => ({ path: e.path, message: e.message })),
       },
     });
     return;

@@ -14,7 +14,8 @@ const bool = z
 const EnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(4000),
-  MONGODB_URI: z.string().default('mongodb://127.0.0.1:27017/nestville'),
+  /** Optional in development: `npm run dev` falls back to a local or in-memory MongoDB. */
+  MONGODB_URI: z.string().optional(),
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
   JWT_REFRESH_SECRET: z.string().min(32, 'JWT_REFRESH_SECRET must be at least 32 characters'),
   CLIENT_URL: z.string().url().default('http://localhost:5173'),
@@ -29,8 +30,12 @@ const EnvSchema = z.object({
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
   SEED_PASSWORD: z.string().optional(),
-  SEED_DEMO: bool,
-  AUTO_APPROVE_LISTINGS: bool,
+  /** true: published listings go live at once (dev). false: they wait for an admin (prod). */
+  AUTO_APPROVE: bool,
+  /** Folder for LocalStorage uploads (used when Cloudinary is not configured). */
+  UPLOAD_DIR: z.string().default('uploads'),
+  /** Where the dev mailer writes .eml files. */
+  MAIL_DIR: z.string().default('tmp/mail'),
 });
 
 export type Env = z.infer<typeof EnvSchema>;
@@ -46,3 +51,7 @@ function loadEnv(): Env {
 
 export const env = loadEnv();
 export const isProd = env.NODE_ENV === 'production';
+export const isTest = env.NODE_ENV === 'test';
+export const cloudinaryConfigured = Boolean(
+  env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET,
+);

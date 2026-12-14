@@ -93,6 +93,50 @@ export type SearchSort = (typeof SEARCH_SORTS)[number];
 
 export const LANGUAGES = ['en', 'hi', 'bn'] as const;
 export type Language = (typeof LANGUAGES)[number];
+/** Each language's own name, shown in the language menu. */
+export const LANGUAGE_LABELS: Record<Language, string> = {
+  en: 'English',
+  hi: 'हिन्दी',
+  bn: 'বাংলা',
+};
+
+/** A tenant's own gender (profile / hero search); properties use GENDERS (male/female/any). */
+export const PERSON_GENDERS = ['male', 'female', 'other'] as const;
+export type PersonGender = (typeof PERSON_GENDERS)[number];
+
+/** Wizard step 3: "Choose up to 2 highlights" (rental versions of the legacy chips). */
+export const HIGHLIGHTS = [
+  'peaceful',
+  'near-college',
+  'budget-friendly',
+  'spacious',
+  'well-connected',
+  'homely-food',
+  'women-safe',
+  'furnished',
+] as const;
+export type Highlight = (typeof HIGHLIGHTS)[number];
+
+export const MEDIA_KINDS = ['photo', 'tour360'] as const;
+export type MediaKind = (typeof MEDIA_KINDS)[number];
+export const MAX_MEDIA_PER_PROPERTY = 15;
+export const MIN_PHOTOS_TO_PUBLISH = 3;
+export const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+export const MAX_PANORAMA_BYTES = 10 * 1024 * 1024;
+export const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
+
+export const REVIEW_STATUSES = ['visible', 'hidden'] as const;
+export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
+export const REPORT_STATUSES = ['open', 'resolved'] as const;
+export type ReportStatus = (typeof REPORT_STATUSES)[number];
+
+export const OWNER_STATUS_ACTIONS = ['submit', 'pause', 'resume'] as const;
+export const ADMIN_STATUS_ACTIONS = ['approve', 'reject', 'verify', 'unverify'] as const;
+export const STATUS_ACTIONS = [...OWNER_STATUS_ACTIONS, ...ADMIN_STATUS_ACTIONS] as const;
+export type StatusAction = (typeof STATUS_ACTIONS)[number];
+
+/** Rating threshold for the "Guest favourite" tag on cards. */
+export const GUEST_FAVOURITE = { minRating: 4.7, minReviews: 10 } as const;
 
 /** Project address used on Contact / Footer (from the project report). */
 export const PROJECT_ADDRESS =

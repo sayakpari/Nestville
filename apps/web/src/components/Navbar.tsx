@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { LANGUAGES, type Language } from '@nestville/shared';
+import { LANGUAGE_LABELS, LANGUAGES, type Language } from '@nestville/shared';
 import logo from '../assets/logo-house.png';
 
 // Ported from legacy-frontend/src/components/Navbar.jsx: same item order and purple accents.
@@ -156,7 +156,7 @@ function Navbar({ user = null, onLogout }: NavbarProps) {
                           aria-current={lng === current ? 'true' : undefined}
                           className={`w-full text-left min-h-[44px] px-4 py-2 hover:bg-purple-200 focus:outline-none focus-visible:bg-purple-200 ${lng === current ? 'font-semibold text-purple-800' : ''}`}
                         >
-                          {t(`languages.${lng}`)}
+                          {LANGUAGE_LABELS[lng]}
                         </button>
                       </li>
                     ))}

@@ -57,7 +57,7 @@ describe('Navbar', () => {
     const user = userEvent.setup();
     renderWithProviders(<Navbar />);
     await user.click(screen.getByRole('button', { name: /Language/ }));
-    await user.click(screen.getByRole('button', { name: /Bengali/ }));
+    await user.click(screen.getByRole('button', { name: 'বাংলা' }));
     expect(i18n.resolvedLanguage).toBe('bn');
     expect(screen.getByRole('link', { name: 'আমাদের সম্পর্কে' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('bn');
@@ -67,9 +67,9 @@ describe('Navbar', () => {
     const user = userEvent.setup();
     renderWithProviders(<Navbar />);
     await user.click(screen.getByRole('button', { name: /Language/ }));
-    expect(screen.getByRole('button', { name: /Hindi/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'हिन्दी' })).toBeInTheDocument();
     await user.keyboard('{Escape}');
-    expect(screen.queryByRole('button', { name: /Hindi/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'हिन्दी' })).not.toBeInTheDocument();
   });
 
   it('shows the user name and dashboard link when logged in', () => {
