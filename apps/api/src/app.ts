@@ -6,6 +6,9 @@ import { env } from './config/env.js';
 import { sanitizeInput } from './middleware/sanitize.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { healthRouter } from './routes/health.js';
+import { authRouter } from './routes/auth.js';
+import { meRouter } from './routes/me.js';
+import { authenticate } from './middleware/auth.js';
 
 export function createApp() {
   const app = express();
@@ -26,7 +29,10 @@ export function createApp() {
   app.use(sanitizeInput);
 
   const api = express.Router();
+  api.use(authenticate);
   api.use('/health', healthRouter);
+  api.use('/auth', authRouter);
+  api.use('/me', meRouter);
   app.use('/api/v1', api);
 
   app.use(notFoundHandler);

@@ -1,8 +1,10 @@
-import { useEffect, useId, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useId, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGE_LABELS, LANGUAGES, type Language } from '@nestville/shared';
 import logo from '../assets/logo-house.png';
+import { dashboardPath, useAuth } from '../auth/context';
+import { useDismiss } from '../hooks/useDismiss';
 
 // Ported from legacy-frontend/src/components/Navbar.jsx: same item order and purple accents.
 // Fixed: <a href> full reloads -> <NavLink>, Flowbite logo link -> "/", dead hamburger,
@@ -13,24 +15,21 @@ const linkBase =
 const linkIdle = `${linkBase} text-gray-900 hover:bg-purple-100 md:hover:bg-transparent md:hover:text-purple-700`;
 const linkActive = `${linkBase} text-white bg-purple-700 md:bg-transparent md:text-purple-700 md:underline md:underline-offset-8`;
 
+const menuItem =
+  'block min-h-[44px] px-4 py-2 text-gray-900 hover:bg-purple-100 focus:outline-none focus-visible:bg-purple-100';
+
 const navClass = ({ isActive }: { isActive: boolean }) => (isActive ? linkActive : linkIdle);
 
-export interface NavbarUser {
-  name: string;
-  dashboardPath: string;
-}
-
-interface NavbarProps {
-  /** Logged-in user, if any (wired to auth in Phase 2). */
-  user?: NavbarUser | null;
-  onLogout?: () => void;
-}
-
-function Navbar({ user = null, onLogout }: NavbarProps) {
+function Navbar() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const [userOpen, setUserOpen] = useState(false);
+  const userMenuId = useId();
+  const userRef = useDismiss<HTMLLIElement>(userOpen, () => setUserOpen(false));
   const { t, i18n } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
-  const langRef = useRef<HTMLLIElement>(null);
+  const langRef = useDismiss<HTMLLIElement>(langOpen, () => setLangOpen(false));
   const menuId = useId();
   const langMenuId = useId();
   const location = useLocation();
@@ -41,24 +40,8 @@ function Navbar({ user = null, onLogout }: NavbarProps) {
     setLastPath(location.pathname);
     setMenuOpen(false);
     setLangOpen(false);
+    setUserOpen(false);
   }
-
-  // Close the language menu on outside click or Escape.
-  useEffect(() => {
-    if (!langOpen) return;
-    const onClick = (e: MouseEvent) => {
-      if (langRef.current && !langRef.current.contains(e.target as Node)) setLangOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLangOpen(false);
-    };
-    document.addEventListener('mousedown', onClick);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onClick);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [langOpen]);
 
   const selectLanguage = (lng: Language) => {
     void i18n.changeLanguage(lng);
@@ -179,25 +162,55 @@ function Navbar({ user = null, onLogout }: NavbarProps) {
                 </NavLink>
               </li>
               {user ? (
-                <>
-                  <li>
-                    <NavLink to={user.dashboardPath} className={navClass}>
-                      <span className="font-semibold">{user.name}</span>
-                      <span className="text-gray-500"> · {t('nav.dashboard')}</span>
-                    </NavLink>
-                  </li>
-                  {onLogout && (
-                    <li>
-                      <button
-                        type="button"
-                        onClick={onLogout}
-                        className={`${linkIdle} w-full text-left`}
-                      >
-                        {t('nav.logout')}
-                      </button>
-                    </li>
+                <li className="relative z-10" ref={userRef}>
+                  <button
+                    type="button"
+                    onClick={() => setUserOpen((o) => !o)}
+                    className={`${linkIdle} w-full text-left font-semibold text-purple-800`}
+                    aria-haspopup="true"
+                    aria-expanded={userOpen}
+                    aria-controls={userMenuId}
+                  >
+                    {user.name.split(' ')[0]} ▾
+                  </button>
+                  {userOpen && (
+                    <ul
+                      id={userMenuId}
+                      className="md:absolute md:right-0 bg-white mt-2 w-48 border border-gray-200 rounded-lg shadow-lg overflow-hidden"
+                    >
+                      <li>
+                        <Link to={dashboardPath(user.role)} className={menuItem}>
+                          {t('nav.dashboard')}
+                        </Link>
+                      </li>
+                      {user.role === 'tenant' && (
+                        <li>
+                          <Link to="/me?tab=saved" className={menuItem}>
+                            {t('nav.saved')}
+                          </Link>
+                        </li>
+                      )}
+                      {user.role === 'admin' && (
+                        <li>
+                          <Link to="/admin" className={menuItem}>
+                            {t('nav.admin')}
+                          </Link>
+                        </li>
+                      )}
+                      <li>
+                        <button
+                          type="button"
+                          className={`${menuItem} w-full text-left`}
+                          onClick={() => {
+                            void logout().then(() => navigate('/'));
+                          }}
+                        >
+                          {t('nav.logout')}
+                        </button>
+                      </li>
+                    </ul>
                   )}
-                </>
+                </li>
               ) : (
                 <li>
                   <NavLink to="/login" className={navClass}>

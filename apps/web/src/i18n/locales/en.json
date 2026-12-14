@@ -10,7 +10,9 @@
     "logout": "Log out",
     "openMenu": "Open main menu",
     "closeMenu": "Close main menu",
-    "homeLink": "Nestville home"
+    "homeLink": "Nestville home",
+    "saved": "Saved",
+    "admin": "Admin"
   },
   "footer": {
     "aboutTitle": "Nestville",
@@ -51,10 +53,64 @@
   },
   "common": {
     "loading": "Loading…",
-    "skipToContent": "Skip to main content"
+    "skipToContent": "Skip to main content",
+    "pleaseWait": "Please wait…",
+    "waking": "Waking up the server… the first load can take up to a minute.",
+    "loadError": "Could not load. Please try again.",
+    "retry": "Try again"
   },
   "home": {
     "heroTitle": "Find your best PG rooms rentals",
     "heroSubtitle": "Broker-free messes, PGs and flats near your college or office."
+  },
+  "auth": {
+    "tabs": "Login or sign up",
+    "login": "Login",
+    "signUp": "Sign Up",
+    "signUpTab": "SignUp",
+    "email": "Email",
+    "password": "Password",
+    "enterPassword": "Enter Password",
+    "confirmPassword": "Confirm Password",
+    "name": "Full name",
+    "forgot": "Forgot password?",
+    "notMember": "Not a Member?",
+    "signUpNow": "SignUp now",
+    "iAm": "I am a",
+    "role": {
+      "tenant": "Tenant – looking for a place",
+      "owner": "Owner – listing a property"
+    },
+    "partnerTitle": "Create your partner account",
+    "partnerSubtitle": "Create an account to list and manage your property.",
+    "continue": "Continue",
+    "moreAboutYou": "Tell us more (optional) – we will pre-fill your searches",
+    "occupation": "I am a",
+    "collegeOrOffice": "College or office",
+    "budget": "Monthly budget (₹, all-in)",
+    "forgotTitle": "Forgot password",
+    "forgotHelp": "Enter the email you signed up with and we will send you a link to choose a new password.",
+    "forgotSent": "If an account exists for that email, we have sent a reset link. It is valid for 30 minutes.",
+    "sendLink": "Send reset link",
+    "backToLogin": "Back to login",
+    "resetTitle": "Choose a new password",
+    "newPassword": "New password",
+    "savePassword": "Save password",
+    "resetDone": "Your password has been changed.",
+    "invalidLink": "This link is invalid or has expired.",
+    "verifyTitle": "Verify your email",
+    "verified": "Your email address is verified. Thank you!",
+    "verifyBanner": "Please verify your email address – we sent you a link.",
+    "resend": "Resend link",
+    "resent": "Sent! Check your inbox."
+  },
+  "occupation": {
+    "student": "Student",
+    "professional": "Working Professional",
+    "other": "Other"
+  },
+  "search": {
+    "college": "College",
+    "office": "Office"
   }
 }

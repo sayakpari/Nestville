@@ -5,6 +5,8 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import PageLoader from '../components/PageLoader';
 import ScrollToTop from '../components/ScrollToTop';
+import WakingServerBanner from '../components/WakingServerBanner';
+import VerifyEmailBanner from '../components/VerifyEmailBanner';
 
 /** Navbar and Footer live INSIDE the router (legacy bug: they were rendered outside it). */
 export default function RootLayout() {
@@ -19,12 +21,14 @@ export default function RootLayout() {
       </a>
       <ScrollToTop />
       <Navbar />
+      <VerifyEmailBanner />
       <main id="main" className="flex-1" tabIndex={-1}>
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>
       </main>
       <Footer />
+      <WakingServerBanner />
     </div>
   );
 }

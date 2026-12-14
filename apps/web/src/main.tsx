@@ -5,10 +5,18 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import './i18n';
 import './index.css';
 import App from './App';
+import { AuthProvider } from './auth/AuthContext';
+import { ApiError } from './lib/api';
 
 const queryClient = new QueryClient({
   defaultOptions: {
-    queries: { staleTime: 30_000, refetchOnWindowFocus: false, retry: 1 },
+    queries: {
+      staleTime: 30_000,
+      refetchOnWindowFocus: false,
+      // Retry network/5xx (e.g. a sleeping server) but not 4xx answers.
+      retry: (count, err) =>
+        count < 2 && !(err instanceof ApiError && err.status >= 400 && err.status < 500),
+    },
   },
 });
 
@@ -19,7 +27,9 @@ createRoot(root).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <App />
+        <AuthProvider>
+          <App />
+        </AuthProvider>
       </BrowserRouter>
     </QueryClientProvider>
   </StrictMode>,

@@ -2,12 +2,17 @@ import { lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import RootLayout from './layouts/RootLayout';
 import PlaceholderPage from './pages/PlaceholderPage';
+import RequireAuth from './auth/RequireAuth';
 
 // Route-level code splitting. File names and import paths match case exactly
 // (legacy bug: './components/home' vs Home.jsx broke Linux/Vercel builds).
 const HomePage = lazy(() => import('./pages/HomePage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
+const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
+const VerifyEmailPage = lazy(() => import('./pages/VerifyEmailPage'));
 
 export default function App() {
   return (
@@ -18,14 +23,45 @@ export default function App() {
         <Route path="contact" element={<PlaceholderPage title="Contact Us" />} />
         <Route path="terms" element={<PlaceholderPage title="Terms & Conditions" />} />
         <Route path="privacy" element={<PlaceholderPage title="Privacy Policy" />} />
-        <Route path="login" element={<PlaceholderPage title="Login / SignUp" />} />
+        <Route path="login" element={<LoginPage />} />
+        <Route path="forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="reset-password" element={<ResetPasswordPage />} />
+        <Route path="verify-email" element={<VerifyEmailPage />} />
         <Route path="search" element={<PlaceholderPage title="Search" />} />
         <Route path="property/:id" element={<PlaceholderPage title="Property" />} />
         <Route path="list-property" element={<PlaceholderPage title="List your property" />} />
-        <Route path="me" element={<PlaceholderPage title="My dashboard" />} />
-        <Route path="owner" element={<PlaceholderPage title="Owner dashboard" />} />
-        <Route path="admin" element={<PlaceholderPage title="Admin" />} />
-        <Route path="agreements/:id" element={<PlaceholderPage title="Agreement" />} />
+        <Route
+          path="me"
+          element={
+            <RequireAuth roles={['tenant']}>
+              <PlaceholderPage title="My dashboard" />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="owner"
+          element={
+            <RequireAuth roles={['owner']}>
+              <PlaceholderPage title="Owner dashboard" />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="admin"
+          element={
+            <RequireAuth roles={['admin']}>
+              <PlaceholderPage title="Admin" />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="agreements/:id"
+          element={
+            <RequireAuth>
+              <PlaceholderPage title="Agreement" />
+            </RequireAuth>
+          }
+        />
         {/* Legacy URLs */}
         <Route path="Aboutus" element={<Navigate to="/about" replace />} />
         <Route path="listproperty" element={<Navigate to="/list-property" replace />} />

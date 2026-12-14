@@ -13,6 +13,7 @@ export default tseslint.config(
       '**/coverage/**',
       'legacy-frontend/**',
       'docs/**',
+      '**/*.tmp.mjs',
       '**/playwright-report/**',
       '**/test-results/**',
     ],

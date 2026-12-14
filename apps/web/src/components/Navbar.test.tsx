@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import i18n from '../i18n';
 import Navbar from './Navbar';
 import { renderWithProviders } from '../test/renderWithProviders';
+import { mockApi, route, sampleUser } from '../test/mockApi';
 
 describe('Navbar', () => {
   it('links the logo to home with Nestville alt text (not Flowbite)', () => {
@@ -72,9 +73,28 @@ describe('Navbar', () => {
     expect(screen.queryByRole('button', { name: 'हिन्दी' })).not.toBeInTheDocument();
   });
 
-  it('shows the user name and dashboard link when logged in', () => {
-    renderWithProviders(<Navbar user={{ name: 'Riya', dashboardPath: '/me' }} />);
-    expect(screen.getByRole('link', { name: /Riya/ })).toHaveAttribute('href', '/me');
+  it('shows the first name with a Dashboard / Saved / Log out menu when logged in', async () => {
+    const user = userEvent.setup();
+    mockApi(route('POST', '/auth/refresh', { body: { user: sampleUser(), accessToken: 't' } }));
+    renderWithProviders(<Navbar />);
+    const menu = await screen.findByRole('button', { name: /Riya/ });
     expect(screen.queryByRole('link', { name: 'Login/Signup' })).not.toBeInTheDocument();
+    await user.click(menu);
+    expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/me');
+    expect(screen.getByRole('link', { name: 'Saved' })).toHaveAttribute('href', '/me?tab=saved');
+    expect(screen.queryByRole('link', { name: 'Admin' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Log out' })).toBeInTheDocument();
+  });
+
+  it('gives admins an Admin link', async () => {
+    const user = userEvent.setup();
+    mockApi(
+      route('POST', '/auth/refresh', {
+        body: { user: sampleUser({ name: 'Asha Admin', role: 'admin' }), accessToken: 't' },
+      }),
+    );
+    renderWithProviders(<Navbar />);
+    await user.click(await screen.findByRole('button', { name: /Asha/ }));
+    expect(screen.getByRole('link', { name: 'Admin' })).toHaveAttribute('href', '/admin');
   });
 });
