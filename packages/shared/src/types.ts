@@ -260,6 +260,8 @@ export interface OwnerListing extends PropertyCard {
   agreementRequests: number;
   updatedAt: string;
   occupancy: OccupancyOptionView[];
+  /** Set when an admin rejected the listing. */
+  rejectionReason: string | null;
 }
 
 export interface OwnerStats {

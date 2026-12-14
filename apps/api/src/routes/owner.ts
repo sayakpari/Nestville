@@ -19,7 +19,7 @@ async function countsByProperty(ownerId: string) {
       { $group: { _id: '$propertyId', n: { $sum: 1 } } },
     ]),
     Agreement.aggregate<{ _id: Types.ObjectId; n: number }>([
-      { $match: { ownerId: oid } },
+      { $match: { ownerId: oid, status: 'requested' } },
       { $group: { _id: '$propertyId', n: { $sum: 1 } } },
     ]),
   ]);
@@ -43,6 +43,7 @@ ownerRouter.get(
       enquiries: counts.enquiries.get(String(p._id)) ?? 0,
       agreementRequests: counts.agreements.get(String(p._id)) ?? 0,
       updatedAt: (p.updatedAt ?? new Date()).toISOString(),
+      rejectionReason: p.status === 'rejected' ? (p.rejectionReason ?? null) : null,
       occupancy: (p.occupancy ?? []).map((o) => ({
         sharing: o.sharing,
         rent: o.rent,

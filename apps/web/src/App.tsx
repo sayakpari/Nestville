@@ -16,6 +16,9 @@ const VerifyEmailPage = lazy(() => import('./pages/VerifyEmailPage'));
 const SearchPage = lazy(() => import('./pages/SearchPage'));
 const PropertyPage = lazy(() => import('./pages/PropertyPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
+const ListPropertyPage = lazy(() => import('./pages/ListPropertyPage'));
+const WizardPage = lazy(() => import('./features/wizard/WizardPage'));
+const OwnerDashboard = lazy(() => import('./pages/OwnerDashboard'));
 
 export default function App() {
   return (
@@ -32,7 +35,23 @@ export default function App() {
         <Route path="verify-email" element={<VerifyEmailPage />} />
         <Route path="search" element={<SearchPage />} />
         <Route path="property/:id" element={<PropertyPage />} />
-        <Route path="list-property" element={<PlaceholderPage title="List your property" />} />
+        <Route path="list-property" element={<ListPropertyPage />} />
+        <Route
+          path="owner/listings/new"
+          element={
+            <RequireAuth roles={['owner']}>
+              <WizardPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="owner/listings/:id/edit"
+          element={
+            <RequireAuth roles={['owner']}>
+              <WizardPage />
+            </RequireAuth>
+          }
+        />
         <Route
           path="me"
           element={
@@ -45,7 +64,7 @@ export default function App() {
           path="owner"
           element={
             <RequireAuth roles={['owner']}>
-              <PlaceholderPage title="Owner dashboard" />
+              <OwnerDashboard />
             </RequireAuth>
           }
         />

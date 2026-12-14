@@ -483,7 +483,7 @@ function OwnerBox({ p }: { p: PropertyDetail }) {
       ) : !user ? (
         <Link
           to="/login"
-          state={{ from: location }}
+          state={{ from: location.pathname + location.search }}
           className="flex min-h-11 w-full items-center justify-center rounded-full bg-purple-500 font-semibold text-white hover:bg-purple-600"
         >
           {t('property.loginToEnquire')}

@@ -24,7 +24,7 @@ export function useSaveToggle() {
 
   const toggle = (id: string) => {
     if (!user) {
-      void navigate('/login', { state: { from: location } });
+      void navigate('/login', { state: { from: location.pathname + location.search } });
       return;
     }
     mutation.mutate({ id, save: !isSaved(id) });

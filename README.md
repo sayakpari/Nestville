@@ -59,3 +59,5 @@ npm run dev          # API on http://localhost:4000, web on http://localhost:517
 
 - `apps/api/src/seed/assets/carousel/carousel-*.jpg`: photos copied from the legacy carousel (`images *.jpg`), used **only** as dev sample data. Their origin and licence are unknown; don't use them on a public site.
 - The seed's sample listings (`isSample: true`), dummy owner phone numbers and `@nestville.dev` accounts.
+- `apps/web/src/assets/listing/flat.jpg` (Figure 7 "Flat" card, from `nestville (1).zip`) has a visible **gettyimages** watermark, so it is a licensed stock photo. Replace it (and check `mess.jpg` / `pg.jpg`) with your own photos or icons before going public.
+- `apps/web/public/nest.png` (favicon) and the hero/slider images come from the legacy project; confirm you have the right to use them.
