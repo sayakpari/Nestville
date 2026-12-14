@@ -1,0 +1,5 @@
+legacy-frontend/
+dist/
+coverage/
+package-lock.json
+docs/

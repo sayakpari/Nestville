@@ -1,0 +1,20 @@
+{
+  "name": "@nestville/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zod schemas, constants and types shared by the Nestville web app and API",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

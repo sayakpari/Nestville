@@ -1,0 +1,61 @@
+{
+  "nav": {
+    "home": "Home",
+    "language": "Language",
+    "about": "About",
+    "contact": "Contact Us",
+    "listProperty": "List Your Property",
+    "login": "Login/Signup",
+    "dashboard": "Dashboard",
+    "logout": "Log out",
+    "openMenu": "Open main menu",
+    "closeMenu": "Close main menu",
+    "homeLink": "Nestville home"
+  },
+  "languages": { "en": "English", "hi": "हिन्दी (Hindi)", "bn": "বাংলা (Bengali)" },
+  "footer": {
+    "aboutTitle": "Nestville",
+    "aboutText": "Nestville is a broker-free way for students and working professionals to find a mess, PG or flat near their college or office, with clear rules, real monthly costs and verified listings.",
+    "contactTitle": "Contact info",
+    "pagesTitle": "Pages",
+    "exploreTitle": "Explore",
+    "terms": "Terms & Conditions",
+    "privacy": "Privacy Policy",
+    "nearNsec": "PGs near NSEC, Garia",
+    "nearJu": "PGs near Jadavpur University",
+    "nearSaltLake": "PGs near Salt Lake Sector V",
+    "nearCollegeStreet": "PGs near College Street",
+    "girlsPg": "Girls' PGs in Kolkata",
+    "messes": "Messes in Kolkata",
+    "credits": "Final-year B.Tech project (CSBS), Netaji Subhash Engineering College, 2024–25 · Sayak Pari, Juhi Kumari, Akash Kumar · Guide: Dr. Priyajit Biswas",
+    "copyright": "© {{year}} Nestville. All rights reserved."
+  },
+  "about": {
+    "title": "About Nestville",
+    "intro": "Nestville is a broker-free housing platform for students and young professionals looking for a PG, mess or flat near their college or workplace. Instead of visiting place after place, you can compare distance and transport to your college, house rules like closing time and visitors, security, food, electricity and inverter charges, and nearby clinics and markets – all in one place.",
+    "mission": "Owners list and manage their properties directly, tenants request and sign a digital agreement with the owner, and admins verify listings, so both sides can trust what they see.",
+    "card1Title": "Find PGs, messes and flats",
+    "card1Text": "Search by the college or office you go to, your budget and the facilities you need.",
+    "card2Title": "Search by location",
+    "card2Text": "See the approximate distance and the easiest way to get to your college for every listing.",
+    "card3Title": "Student-friendly",
+    "card3Text": "Real all-in monthly costs, clear rules and safety features, and no broker fees.",
+    "teamTitle": "The team",
+    "teamText": "Nestville started as our final-year B.Tech project in Computer Science and Business Systems at Netaji Subhash Engineering College, Kolkata (2024–25).",
+    "guide": "Project guide",
+    "cta": "Start your search today and find a place that feels like home."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you were looking for doesn't exist or has moved.",
+    "back": "Back to home"
+  },
+  "common": {
+    "loading": "Loading…",
+    "skipToContent": "Skip to main content"
+  },
+  "home": {
+    "heroTitle": "Find your best PG rooms rentals",
+    "heroSubtitle": "Broker-free messes, PGs and flats near your college or office."
+  }
+}

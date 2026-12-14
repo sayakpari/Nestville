@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+.vercel/
+playwright-report/
+test-results/
+*.tsbuildinfo
+# legacy reference: keep source, never node_modules
+legacy-frontend/node_modules/
