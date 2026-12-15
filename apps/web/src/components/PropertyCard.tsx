@@ -94,7 +94,7 @@ export default function PropertyCard({ property: p, near, eager = false }: Props
           </h3>
           {p.ratingCount > 0 && (
             <span
-              className="shrink-0 text-sm font-semibold text-yellow-600"
+              className="shrink-0 text-sm font-semibold text-amber-700"
               aria-label={t('card.rating', { rating: p.ratingAvg, count: p.ratingCount })}
             >
               ★ {p.ratingAvg.toFixed(1)}

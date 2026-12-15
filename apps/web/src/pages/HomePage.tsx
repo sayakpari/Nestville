@@ -1,12 +1,15 @@
+import { lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import HeroSearch from '../components/home/HeroSearch';
 import PopularNear from '../components/home/PopularNear';
-import ContactSection from '../components/home/ContactSection';
+import WhenVisible from '../components/WhenVisible';
 import Slider from '../components/home/Slider';
 import CardGrid, { CardSkeletons } from '../components/CardGrid';
 import { useSearch } from '../hooks/useProperties';
 import { searchHref } from '../lib/searchParams';
+
+const ContactSection = lazy(() => import('../components/home/ContactSection'));
 
 const RECENT_QUERY = { sort: 'newest', limit: '8' };
 
@@ -51,13 +54,15 @@ export default function HomePage() {
         <div className="text-center">
           <Link
             to={searchHref({})}
-            className="inline-flex min-h-11 items-center rounded-full bg-purple-500 px-6 py-3 font-semibold text-white shadow-md hover:bg-purple-600"
+            className="inline-flex min-h-11 items-center rounded-full bg-purple-600 px-6 py-3 font-semibold text-white shadow-md hover:bg-purple-700"
           >
             {t('home.seeAll')}
           </Link>
         </div>
       </section>
-      <ContactSection />
+      <WhenVisible minHeight={560}>
+        <ContactSection />
+      </WhenVisible>
       <Slider />
     </>
   );

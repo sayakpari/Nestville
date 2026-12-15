@@ -207,7 +207,7 @@ function Thread({ e, onBack }: { e: Enquiry; onBack: () => void }) {
         <button
           type="submit"
           disabled={reply.isPending}
-          className="min-h-11 self-end rounded-lg bg-purple-500 px-4 font-semibold text-white hover:bg-purple-600 disabled:opacity-60"
+          className="min-h-11 self-end rounded-lg bg-purple-600 px-4 font-semibold text-white hover:bg-purple-700 disabled:opacity-60"
         >
           {t('enquiry.sendShort')}
         </button>

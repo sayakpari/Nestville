@@ -139,7 +139,8 @@
     "pagination": "Pages",
     "prev": "Previous",
     "next": "Next",
-    "pageOf": "Page {{page}} of {{pages}}"
+    "pageOf": "Page {{page}} of {{pages}}",
+    "results": "Results"
   },
   "hero": {
     "formLabel": "Find a place to stay",

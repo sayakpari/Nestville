@@ -16,6 +16,8 @@ import { agreementsRouter, propertyAgreementsRouter } from './routes/agreements.
 import { propertyReportsRouter, propertyReviewsRouter } from './routes/reviews.js';
 import { adminRouter } from './routes/admin.js';
 import { ownerRouter } from './routes/owner.js';
+import swaggerUi from 'swagger-ui-express';
+import { buildOpenApi } from './docs/openapi.js';
 import path from 'node:path';
 import { authenticate } from './middleware/auth.js';
 
@@ -66,6 +68,15 @@ export function createApp() {
   api.use('/contact', contactRouter);
   api.use('/owner', ownerRouter);
   app.use('/api/v1', api);
+
+  // API reference: Swagger UI at /api/docs, raw spec at /api/docs/openapi.json.
+  const spec = buildOpenApi();
+  app.get('/api/docs/openapi.json', (_req, res) => res.json(spec));
+  app.use(
+    '/api/docs',
+    swaggerUi.serve,
+    swaggerUi.setup(spec, { customSiteTitle: 'Nestville API' }),
+  );
 
   app.use(notFoundHandler);
   app.use(errorHandler);

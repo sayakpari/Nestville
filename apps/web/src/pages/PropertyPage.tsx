@@ -74,7 +74,7 @@ export default function PropertyPage() {
           )}
           <Link
             to="/search"
-            className="inline-flex min-h-11 items-center rounded-full bg-purple-500 px-5 font-semibold text-white"
+            className="inline-flex min-h-11 items-center rounded-full bg-purple-600 px-5 font-semibold text-white"
           >
             {t('property.backToSearch')}
           </Link>
@@ -158,7 +158,7 @@ function PropertyView({ p }: { p: PropertyDetail }) {
                 {t(`type.${p.type}`)} · {t(`gender.${p.gender}`)} · {t(`space.${p.space}`)}
               </span>
               {p.ratingCount > 0 && (
-                <span className="font-semibold text-yellow-600">
+                <span className="font-semibold text-amber-700">
                   <FaStar className="mr-1 inline" aria-hidden />
                   {p.ratingAvg.toFixed(1)} ({t('property.reviews', { count: p.ratingCount })})
                 </span>
@@ -582,7 +582,7 @@ function OwnerBox({ p }: { p: PropertyDetail }) {
       {p.viewer.isOwner ? (
         <Link
           to="/owner"
-          className="flex min-h-11 w-full items-center justify-center rounded-full bg-purple-500 font-semibold text-white hover:bg-purple-600"
+          className="flex min-h-11 w-full items-center justify-center rounded-full bg-purple-600 font-semibold text-white hover:bg-purple-700"
         >
           {t('property.manage')}
         </Link>
@@ -590,7 +590,7 @@ function OwnerBox({ p }: { p: PropertyDetail }) {
         <Link
           to="/login"
           state={{ from: location.pathname + location.search }}
-          className="flex min-h-11 w-full items-center justify-center rounded-full bg-purple-500 font-semibold text-white hover:bg-purple-600"
+          className="flex min-h-11 w-full items-center justify-center rounded-full bg-purple-600 font-semibold text-white hover:bg-purple-700"
         >
           {t('property.loginToEnquire')}
         </Link>

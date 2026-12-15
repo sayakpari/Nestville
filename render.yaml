@@ -1,0 +1,46 @@
+# Render Blueprint for the Nestville API (Dashboard → New → Blueprint → pick this repo).
+# The web app is deployed separately on Vercel (apps/web/vercel.json).
+services:
+  - type: web
+    name: nestville-api
+    runtime: node
+    region: singapore
+    plan: free
+    branch: main
+    # esbuild is a dev dependency, so install dev deps for the build step.
+    buildCommand: npm ci --include=dev && npm run build -w @nestville/api
+    startCommand: npm run start -w @nestville/api
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      - key: NODE_ENV
+        value: production
+      # Skip downloading a test MongoDB binary during npm ci.
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: '1'
+      - key: MONGODB_URI
+        sync: false # Atlas connection string, typed in the Render dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false # e.g. https://nestville.vercel.app
+      - key: AUTO_APPROVE
+        value: 'false'
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: MAIL_PROVIDER
+        value: resend
+      - key: MAIL_FROM
+        sync: false # e.g. Nestville <onboarding@resend.dev> until you verify a domain
+      - key: RESEND_API_KEY
+        sync: false
+      - key: SEED_PASSWORD
+        sync: false # only needed if you run the seed against production

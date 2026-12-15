@@ -121,7 +121,7 @@ export default function SearchPage() {
           </div>
           <button
             type="submit"
-            className="min-h-11 rounded-full bg-purple-500 px-6 font-semibold text-white hover:bg-purple-600"
+            className="min-h-11 rounded-full bg-purple-600 px-6 font-semibold text-white hover:bg-purple-700"
           >
             {t('hero.submit')}
           </button>
@@ -207,7 +207,7 @@ export default function SearchPage() {
                   type="button"
                   aria-pressed={state.view === v}
                   onClick={() => update({ ...state, view: v }, { replace: true })}
-                  className={`flex min-h-11 items-center gap-2 px-4 text-sm font-medium ${state.view === v ? 'bg-purple-500 text-white' : 'bg-white text-purple-700'}`}
+                  className={`flex min-h-11 items-center gap-2 px-4 text-sm font-medium ${state.view === v ? 'bg-purple-600 text-white' : 'bg-white text-purple-700'}`}
                 >
                   {v === 'list' ? <FaList aria-hidden /> : <FaMapMarkedAlt aria-hidden />}
                   {t(`search.${v}`)}
@@ -247,7 +247,7 @@ export default function SearchPage() {
                       view: state.view,
                     })
                   }
-                  className="mt-4 min-h-11 rounded-full bg-purple-500 px-6 font-semibold text-white hover:bg-purple-600"
+                  className="mt-4 min-h-11 rounded-full bg-purple-600 px-6 font-semibold text-white hover:bg-purple-700"
                 >
                   {t('filters.clear')}
                 </button>
@@ -267,7 +267,10 @@ export default function SearchPage() {
                   />
                 </Suspense>
               ) : (
-                <CardGrid items={data.items} near={state.near} cols={3} />
+                <>
+                  <h2 className="sr-only">{t('search.results')}</h2>
+                  <CardGrid items={data.items} near={state.near} cols={3} />
+                </>
               )}
               {data.pages > 1 && (
                 <nav
@@ -388,7 +391,7 @@ function FilterSheet({
         <button
           type="button"
           onClick={() => onApply(draft)}
-          className="min-h-11 flex-1 rounded-full bg-purple-500 font-semibold text-white"
+          className="min-h-11 flex-1 rounded-full bg-purple-600 font-semibold text-white"
         >
           {t('filters.show')}
         </button>

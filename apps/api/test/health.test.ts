@@ -24,3 +24,19 @@ describe('GET /api/v1/health', () => {
     expect(res.body.error.code).toBe('NOT_FOUND');
   });
 });
+
+describe('API docs', () => {
+  it('serves the OpenAPI spec and Swagger UI', async () => {
+    const app = createApp();
+    const spec = await request(app).get('/api/docs/openapi.json');
+    expect(spec.status).toBe(200);
+    expect(spec.body.openapi).toBe('3.0.3');
+    expect(Object.keys(spec.body.paths)).toEqual(
+      expect.arrayContaining(['/properties', '/agreements/{id}/sign', '/admin/stats']),
+    );
+    expect(spec.body.components.schemas.AgreementSign.required).toEqual(['fullName', 'agree']);
+    const ui = await request(app).get('/api/docs/');
+    expect(ui.status).toBe(200);
+    expect(ui.text).toContain('swagger-ui');
+  });
+});

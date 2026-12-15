@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /owner
+Disallow: /me
+Disallow: /admin
+Disallow: /agreements

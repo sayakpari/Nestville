@@ -211,7 +211,7 @@ function Wizard({ id, initial }: { id?: string; initial: ReturnType<typeof fromS
           type="button"
           onClick={() => void onSaveExit()}
           disabled={busy || (step === 1 && !id && !form.getValues('type'))}
-          className="absolute right-4 top-4 min-h-11 rounded-lg bg-purple-500 px-4 py-2 text-white hover:bg-purple-600 disabled:opacity-60"
+          className="absolute right-4 top-4 min-h-11 rounded-lg bg-purple-600 px-4 py-2 text-white hover:bg-purple-700 disabled:opacity-60"
         >
           {saving === 'exit' ? t('common.pleaseWait') : t('wizard.saveExit')}
         </button>
@@ -228,7 +228,7 @@ function Wizard({ id, initial }: { id?: string; initial: ReturnType<typeof fromS
           aria-valuenow={step}
         >
           <div
-            className="h-full rounded-full bg-purple-500 transition-all"
+            className="h-full rounded-full bg-purple-600 transition-all"
             style={{ width: `${(step / STEP_COUNT) * 100}%` }}
           />
         </div>
@@ -309,7 +309,7 @@ function Wizard({ id, initial }: { id?: string; initial: ReturnType<typeof fromS
               <button
                 type="submit"
                 disabled={busy}
-                className="min-h-11 rounded-lg bg-purple-500 px-4 py-2 font-semibold text-white hover:bg-purple-600 disabled:opacity-60"
+                className="min-h-11 rounded-lg bg-purple-600 px-4 py-2 font-semibold text-white hover:bg-purple-700 disabled:opacity-60"
               >
                 {busy && saving !== 'exit'
                   ? t('common.pleaseWait')

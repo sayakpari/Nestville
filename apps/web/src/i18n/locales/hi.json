@@ -104,7 +104,8 @@
     "pagination": "पेज",
     "prev": "पिछला",
     "next": "अगला",
-    "pageOf": "पेज {{page}} / {{pages}}"
+    "pageOf": "पेज {{page}} / {{pages}}",
+    "results": "नतीजे"
   },
   "card": {
     "save": "{{title}} सेव करें",

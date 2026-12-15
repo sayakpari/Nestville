@@ -140,7 +140,7 @@ export default function HeroSearch() {
         <div className="flex w-full items-end md:w-auto">
           <button
             type="submit"
-            className="min-h-11 w-full whitespace-nowrap rounded-full bg-purple-500 px-6 py-3 font-semibold text-white shadow-md transition-all duration-300 hover:bg-purple-600 focus-visible:ring-4 focus-visible:ring-purple-300 md:w-auto"
+            className="min-h-11 w-full whitespace-nowrap rounded-full bg-purple-600 px-6 py-3 font-semibold text-white shadow-md transition-all duration-300 hover:bg-purple-700 focus-visible:ring-4 focus-visible:ring-purple-300 md:w-auto"
           >
             {t('hero.submit')}
           </button>

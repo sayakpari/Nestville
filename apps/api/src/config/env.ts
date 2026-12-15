@@ -18,7 +18,14 @@ const EnvSchema = z.object({
   MONGODB_URI: z.string().optional(),
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
   JWT_REFRESH_SECRET: z.string().min(32, 'JWT_REFRESH_SECRET must be at least 32 characters'),
-  CLIENT_URL: z.string().url().default('http://localhost:5173'),
+  /** Allowed browser origin(s), comma-separated. The first one is used in email links. */
+  CLIENT_URL: z
+    .string()
+    .default('http://localhost:5173')
+    .refine((v) => v.split(',').every((o) => /^https?:\/\/[^\s/]+$/.test(o.trim())), {
+      message:
+        'CLIENT_URL must be one or more origins like https://nestville.vercel.app (comma-separated, no trailing slash)',
+    }),
   CLOUDINARY_CLOUD_NAME: z.string().optional(),
   CLOUDINARY_API_KEY: z.string().optional(),
   CLOUDINARY_API_SECRET: z.string().optional(),

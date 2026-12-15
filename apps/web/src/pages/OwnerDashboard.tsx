@@ -41,7 +41,7 @@ export default function OwnerDashboard() {
           </h1>
           <Link
             to="/list-property"
-            className="inline-flex min-h-11 items-center rounded-full bg-purple-500 px-5 font-semibold text-white hover:bg-purple-600"
+            className="inline-flex min-h-11 items-center rounded-full bg-purple-600 px-5 font-semibold text-white hover:bg-purple-700"
           >
             + {t('owner.newListing')}
           </Link>
@@ -102,7 +102,7 @@ function ListingsTab() {
         <p className="text-lg font-semibold">{t('owner.empty')}</p>
         <Link
           to="/list-property"
-          className="mt-4 inline-flex min-h-11 items-center rounded-full bg-purple-500 px-5 font-semibold text-white"
+          className="mt-4 inline-flex min-h-11 items-center rounded-full bg-purple-600 px-5 font-semibold text-white"
         >
           {t('owner.newListing')}
         </Link>
@@ -242,7 +242,7 @@ function ListingRow({ l }: { l: OwnerListing }) {
                   type="button"
                   disabled={busy}
                   onClick={() => void saveBeds()}
-                  className={`${btn} border-purple-500 bg-purple-500 text-white`}
+                  className={`${btn} border-purple-500 bg-purple-600 text-white`}
                 >
                   {t('owner.saveBeds')}
                 </button>

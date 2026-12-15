@@ -22,7 +22,7 @@ function SavedTab() {
         <p className="text-gray-700">{t('me.noSaved')}</p>
         <Link
           to="/search"
-          className="mt-4 inline-flex min-h-11 items-center rounded-full bg-purple-500 px-5 font-semibold text-white"
+          className="mt-4 inline-flex min-h-11 items-center rounded-full bg-purple-600 px-5 font-semibold text-white"
         >
           {t('home.seeAll')}
         </Link>
@@ -51,7 +51,7 @@ export default function TenantDashboard() {
           </h1>
           <Link
             to="/search"
-            className="inline-flex min-h-11 items-center rounded-full bg-purple-500 px-5 font-semibold text-white hover:bg-purple-600"
+            className="inline-flex min-h-11 items-center rounded-full bg-purple-600 px-5 font-semibold text-white hover:bg-purple-700"
           >
             {t('me.findPlace')}
           </Link>

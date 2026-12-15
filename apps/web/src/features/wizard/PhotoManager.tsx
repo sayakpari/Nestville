@@ -128,7 +128,7 @@ export default function PhotoManager({ propertyId, media, onChange, error }: Pro
           </h3>
           <label
             htmlFor={photoInput}
-            className="inline-flex min-h-11 cursor-pointer items-center rounded-lg bg-purple-500 px-4 font-semibold text-white hover:bg-purple-600 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-purple-300"
+            className="inline-flex min-h-11 cursor-pointer items-center rounded-lg bg-purple-600 px-4 font-semibold text-white hover:bg-purple-700 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-purple-300"
           >
             {t('wizard.media.addPhotos')}
             <input

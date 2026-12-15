@@ -145,7 +145,7 @@ function ListingsTab() {
                           type="button"
                           disabled={act.isPending}
                           onClick={() => void run(l.id, 'approve')}
-                          className={`${btn} border-green-600 bg-green-600 text-white`}
+                          className={`${btn} border-green-700 bg-green-700 text-white`}
                         >
                           {t('admin.approve')}
                         </button>

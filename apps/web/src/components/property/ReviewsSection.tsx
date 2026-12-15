@@ -156,7 +156,7 @@ function ReviewForm({ propertyId }: { propertyId: string }) {
       <button
         type="submit"
         disabled={m.isPending}
-        className="min-h-11 rounded-full bg-purple-500 px-5 font-semibold text-white hover:bg-purple-600 disabled:opacity-60"
+        className="min-h-11 rounded-full bg-purple-600 px-5 font-semibold text-white hover:bg-purple-700 disabled:opacity-60"
       >
         {t('reviews.post')}
       </button>

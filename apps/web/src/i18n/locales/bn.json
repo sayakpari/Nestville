@@ -104,7 +104,8 @@
     "pagination": "পাতা",
     "prev": "আগের",
     "next": "পরের",
-    "pageOf": "পাতা {{page}} / {{pages}}"
+    "pageOf": "পাতা {{page}} / {{pages}}",
+    "results": "ফলাফল"
   },
   "card": {
     "save": "{{title}} সেভ করুন",

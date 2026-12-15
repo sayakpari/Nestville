@@ -13,7 +13,7 @@ const card = 'rounded-2xl bg-white p-5 shadow sm:p-6';
 const field =
   'mt-1 block min-h-11 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500';
 const primary =
-  'inline-flex min-h-11 items-center justify-center rounded-full bg-purple-500 px-5 font-semibold text-white hover:bg-purple-600 disabled:opacity-60';
+  'inline-flex min-h-11 items-center justify-center rounded-full bg-purple-600 px-5 font-semibold text-white hover:bg-purple-700 disabled:opacity-60';
 const outline =
   'inline-flex min-h-11 items-center justify-center rounded-full border-2 px-5 font-semibold disabled:opacity-60';
 

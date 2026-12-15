@@ -26,7 +26,7 @@ export default function PopularNear() {
               <li key={inst.id}>
                 <Link
                   to={searchHref({ near: inst.id, nearLabel: inst.shortName, sort: 'distance' })}
-                  className="inline-flex min-h-11 items-center rounded-full border-2 border-purple-500 px-4 py-2 text-sm font-medium text-purple-700 transition hover:bg-purple-500 hover:text-white"
+                  className="inline-flex min-h-11 items-center rounded-full border-2 border-purple-500 px-4 py-2 text-sm font-medium text-purple-700 transition hover:bg-purple-600 hover:text-white"
                   title={inst.name}
                 >
                   {inst.shortName}

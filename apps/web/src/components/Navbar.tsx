@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { changeLanguage } from '../i18n';
 import { LANGUAGE_LABELS, LANGUAGES, type Language } from '@nestville/shared';
 import logo from '../assets/logo-house.png';
 import { dashboardPath, useAuth } from '../auth/context';
@@ -44,7 +45,7 @@ function Navbar() {
   }
 
   const selectLanguage = (lng: Language) => {
-    void i18n.changeLanguage(lng);
+    void changeLanguage(lng);
     setLangOpen(false);
   };
 

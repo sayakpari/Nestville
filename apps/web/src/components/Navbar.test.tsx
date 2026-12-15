@@ -59,8 +59,9 @@ describe('Navbar', () => {
     renderWithProviders(<Navbar />);
     await user.click(screen.getByRole('button', { name: /Language/ }));
     await user.click(screen.getByRole('button', { name: 'বাংলা' }));
+    // Bengali strings load on demand, then the navbar re-renders.
+    expect(await screen.findByRole('link', { name: 'আমাদের সম্পর্কে' })).toBeInTheDocument();
     expect(i18n.resolvedLanguage).toBe('bn');
-    expect(screen.getByRole('link', { name: 'আমাদের সম্পর্কে' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('bn');
   });
 

@@ -1,7 +1,6 @@
 import { lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import RootLayout from './layouts/RootLayout';
-import PlaceholderPage from './pages/PlaceholderPage';
 import RequireAuth from './auth/RequireAuth';
 
 // Route-level code splitting. File names and import paths match case exactly
@@ -22,6 +21,7 @@ const OwnerDashboard = lazy(() => import('./pages/OwnerDashboard'));
 const TenantDashboard = lazy(() => import('./pages/TenantDashboard'));
 const AgreementPage = lazy(() => import('./pages/AgreementPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
+const LegalPage = lazy(() => import('./pages/LegalPage'));
 
 export default function App() {
   return (
@@ -30,8 +30,8 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="contact" element={<ContactPage />} />
-        <Route path="terms" element={<PlaceholderPage title="Terms & Conditions" />} />
-        <Route path="privacy" element={<PlaceholderPage title="Privacy Policy" />} />
+        <Route path="terms" element={<LegalPage kind="terms" />} />
+        <Route path="privacy" element={<LegalPage kind="privacy" />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="forgot-password" element={<ForgotPasswordPage />} />
         <Route path="reset-password" element={<ResetPasswordPage />} />
