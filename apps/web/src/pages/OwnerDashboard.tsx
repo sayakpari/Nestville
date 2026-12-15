@@ -1,4 +1,6 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
+import EnquiriesPanel from '../components/engagement/EnquiriesPanel';
+import AgreementsList from '../components/engagement/AgreementsList';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { OwnerListing, PropertyStatus, StatusAction } from '@nestville/shared';
@@ -15,14 +17,8 @@ const STATUS_STYLE: Record<PropertyStatus, string> = {
   rejected: 'bg-red-100 text-red-800',
 };
 
-export type OwnerTab = 'listings' | 'stats';
-
-/** Owner dashboard. Phase 6 adds the enquiry inbox and agreement requests as extra tabs. */
-export default function OwnerDashboard({
-  extraTabs = [],
-}: {
-  extraTabs?: { key: string; label: string; render: () => ReactNode }[];
-}) {
+/** Owner dashboard: listings, enquiry inbox, agreement requests and stats. */
+export default function OwnerDashboard() {
   const { t } = useTranslation();
   const { user } = useAuth();
   const location = useLocation();
@@ -30,7 +26,8 @@ export default function OwnerDashboard({
   const [params, setParams] = useSearchParams();
   const tabs = [
     { key: 'listings', label: t('owner.tabs.listings'), render: () => <ListingsTab /> },
-    ...extraTabs,
+    { key: 'enquiries', label: t('owner.tabs.enquiries'), render: () => <EnquiriesPanel /> },
+    { key: 'agreements', label: t('owner.tabs.agreements'), render: () => <AgreementsList /> },
     { key: 'stats', label: t('owner.tabs.stats'), render: () => <StatsTab /> },
   ];
   const active = tabs.find((x) => x.key === params.get('tab')) ?? tabs[0]!;

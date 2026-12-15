@@ -19,6 +19,8 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 const ListPropertyPage = lazy(() => import('./pages/ListPropertyPage'));
 const WizardPage = lazy(() => import('./features/wizard/WizardPage'));
 const OwnerDashboard = lazy(() => import('./pages/OwnerDashboard'));
+const TenantDashboard = lazy(() => import('./pages/TenantDashboard'));
+const AgreementPage = lazy(() => import('./pages/AgreementPage'));
 
 export default function App() {
   return (
@@ -56,7 +58,7 @@ export default function App() {
           path="me"
           element={
             <RequireAuth roles={['tenant']}>
-              <PlaceholderPage title="My dashboard" />
+              <TenantDashboard />
             </RequireAuth>
           }
         />
@@ -80,7 +82,7 @@ export default function App() {
           path="agreements/:id"
           element={
             <RequireAuth>
-              <PlaceholderPage title="Agreement" />
+              <AgreementPage />
             </RequireAuth>
           }
         />

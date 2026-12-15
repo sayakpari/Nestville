@@ -27,3 +27,16 @@ export const agreementMail = (
   subject: `Nestville: ${subject}`,
   text: `Hi ${name},\n\n${body}\n\nView the agreement: ${link(`/agreements/${agreementId}`)}${sign}`,
 });
+
+export const enquiryMail = (
+  to: string,
+  name: string,
+  fromName: string,
+  propertyTitle: string,
+  text: string,
+  path: string,
+): MailMessage => ({
+  to,
+  subject: `Nestville: new message about ${propertyTitle}`,
+  text: `Hi ${name},\n\n${fromName} wrote about "${propertyTitle}":\n\n"${text}"\n\nReply here: ${link(path)}${sign}`,
+});

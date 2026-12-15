@@ -13,6 +13,7 @@ import { costBreakdown, type PropertyDetail } from '@nestville/shared';
 import PhotoGallery from '../components/property/PhotoGallery';
 import CostBreakdown from '../components/property/CostBreakdown';
 import VideoSection from '../components/property/VideoSection';
+import TenantActions from '../components/engagement/TenantActions';
 
 const TourViewer = lazy(() => import('../components/property/TourViewer'));
 const LocationMap = lazy(() => import('../components/property/LocationMap'));
@@ -509,7 +510,6 @@ function PropertyView({ p }: { p: PropertyDetail }) {
   );
 }
 
-/** Owner + actions. Enquiries and agreements are wired up in Phase 6. */
 function MediaSection({ p }: { p: PropertyDetail }) {
   const { t } = useTranslation();
   const [tourOpen, setTourOpen] = useState(false);
@@ -554,6 +554,7 @@ function MediaSection({ p }: { p: PropertyDetail }) {
   );
 }
 
+/** Owner details and the tenant's actions (message, request an agreement). */
 function OwnerBox({ p }: { p: PropertyDetail }) {
   const { t } = useTranslation();
   const { user } = useAuth();
@@ -589,9 +590,7 @@ function OwnerBox({ p }: { p: PropertyDetail }) {
           {t('property.loginToEnquire')}
         </Link>
       ) : user.role === 'tenant' ? (
-        <p className="rounded-lg bg-purple-50 p-3 text-sm text-purple-900">
-          {t('property.enquirySoon')}
-        </p>
+        <TenantActions p={p} />
       ) : null}
     </div>
   );

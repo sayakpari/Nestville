@@ -1,3 +1,4 @@
+import type { AgreementStatus } from '@nestville/shared';
 import {
   approxLocation,
   costBreakdown,
@@ -173,6 +174,7 @@ export function toDetail(
       saved: viewer.saved,
       hasEnquiry: viewer.hasEnquiry,
       agreementId: viewer.agreementId,
+      agreementStatus: (viewer.agreementStatus as AgreementStatus | null) ?? null,
       canReview: viewer.canReview,
     },
     updatedAt: (p.updatedAt ?? new Date()).toISOString(),

@@ -41,3 +41,25 @@ export function cardTag(p: {
   if (p.ratingCount >= 10 && p.ratingAvg >= 4.7) return 'favourite';
   return p.verified ? 'verified' : 'new';
 }
+
+const IST = 'Asia/Kolkata';
+
+/** 17 Aug 2026 */
+export const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: IST,
+  });
+
+/** 17 Aug 2026, 4:23 pm */
+export const formatDateTime = (iso: string) =>
+  new Date(iso).toLocaleString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: IST,
+  });

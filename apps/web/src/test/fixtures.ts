@@ -101,6 +101,7 @@ export function sampleDetail(over: Partial<PropertyDetail> = {}): PropertyDetail
       saved: false,
       hasEnquiry: false,
       agreementId: null,
+      agreementStatus: null,
       canReview: false,
     },
     updatedAt: new Date('2026-01-01').toISOString(),

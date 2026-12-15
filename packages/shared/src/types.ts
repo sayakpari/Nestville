@@ -173,6 +173,7 @@ export interface PropertyDetail extends Omit<PropertyCard, 'photos'> {
     saved: boolean;
     hasEnquiry: boolean;
     agreementId: string | null;
+    agreementStatus: AgreementStatus | null;
     canReview: boolean;
   };
   updatedAt: string;
@@ -221,6 +222,9 @@ export interface Agreement {
   tenantSignature: Signature | null;
   ownerSignature: Signature | null;
   rejectionReason?: string;
+  cancelledBy?: 'tenant' | 'owner';
+  /** What the viewer may do next. */
+  can: { approve: boolean; reject: boolean; sign: boolean; cancel: boolean; downloadPdf: boolean };
   createdAt: string;
   updatedAt: string;
 }
