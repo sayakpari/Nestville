@@ -7,7 +7,7 @@ a broker.
 
 Final-year B.Tech project (CSBS), Netaji Subhash Engineering College, Kolkata, 2024–25, by
 **Sayak Pari, Juhi Kumari and Akash Kumar**, guided by **Dr. Priyajit Biswas**. This repository is
-the full-stack rebuild of the original static frontend (kept read-only in `legacy-frontend/`); the
+the full-stack rebuild of the team's original static frontend (not included in this repository); the
 project report is in [`docs/report.pdf`](docs/report.pdf).
 
 ![Home page](docs/screenshots/home.png)
@@ -98,7 +98,6 @@ apps/web/          React app (pages, features/wizard, components, hooks, i18n, e
 apps/api/          Express API (routes, services, models, seed, docs/openapi.ts, test/)
 packages/shared/   Zod schemas, constants, types, cost breakdown, geo and video helpers
 docs/              report.pdf, screenshots/, lighthouse/
-legacy-frontend/   Original 2024–25 frontend, read-only reference (not deployed)
 scripts/           Asset preparation and a local "production preview" server
 ```
 
@@ -130,9 +129,19 @@ npm run dev
 | `npm run seed`                          | Seed the database in `MONGODB_URI` (needs `SEED_PASSWORD` outside development)           |
 | `node scripts/serve-prod.mjs`           | Serve `apps/web/dist` like Vercel (headers, CSP, rewrites) on :4173, e.g. for Lighthouse |
 
-### Test logins (seeded)
+### Test logins (local development only)
 
-Password for every seeded account: **`Nestville@123`** in development (`SEED_PASSWORD` elsewhere).
+> **Local development only.** These accounts exist only in the in-memory/local database that
+> `npm run dev` seeds, and `Nestville@123` is the built-in development password. They are not
+> production logins.
+>
+> **Production** never uses this password: the seed refuses to run outside development unless
+> `SEED_PASSWORD` is set, and every seeded account (the admin included) gets that password. Use a
+> strong, unique value (for example 24+ random characters from a password manager), keep it out of
+> the repository, and change the admin email and password after the first login. The production
+> admin login is deliberately not documented here.
+
+Password for every account below, locally: **`Nestville@123`**.
 
 | Role   | Email                   | Notes                                                    |
 | ------ | ----------------------- | -------------------------------------------------------- |
@@ -150,20 +159,20 @@ every state, reviews, a report and contact messages. Sample listings are marked 
 
 **API** (`apps/api/.env`, or the Render dashboard)
 
-| Variable                                                                  | Production  | Notes                                                                                              |
-| ------------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------- |
-| `NODE_ENV`                                                                | required    | `production` on Render                                                                             |
-| `PORT`                                                                    | —           | Render sets it                                                                                     |
-| `MONGODB_URI`                                                             | required    | Atlas connection string (`…/nestville`)                                                            |
-| `JWT_SECRET`, `JWT_REFRESH_SECRET`                                        | required    | ≥32 random characters each, different; `render.yaml` generates them                                |
-| `CLIENT_URL`                                                              | required    | Web origin(s), comma-separated, e.g. `https://nestville.vercel.app`; used for CORS and email links |
-| `AUTO_APPROVE`                                                            | recommended | `false` in production: new listings wait for an admin                                              |
-| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`    | required    | Without them uploads go to Render's disk, which is wiped on every deploy                           |
-| `MAIL_PROVIDER`                                                           | required    | `resend` or `smtp` (`console` only logs)                                                           |
-| `MAIL_FROM`                                                               | required    | e.g. `Nestville <onboarding@resend.dev>` until you verify a domain                                 |
-| `RESEND_API_KEY` or `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` | one of them |                                                                                                    |
-| `SEED_PASSWORD`                                                           | for seeding | Password for seeded accounts when seeding a non-development database                               |
-| `UPLOAD_DIR`, `MAIL_DIR`, `MONGOMS_SYSTEM_BINARY`                         | —           | Development only                                                                                   |
+| Variable                                                                  | Production  | Notes                                                                                               |
+| ------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`                                                                | required    | `production` on Render                                                                              |
+| `PORT`                                                                    | —           | Render sets it                                                                                      |
+| `MONGODB_URI`                                                             | required    | Atlas connection string (`…/nestville`)                                                             |
+| `JWT_SECRET`, `JWT_REFRESH_SECRET`                                        | required    | ≥32 random characters each, different; `render.yaml` generates them                                 |
+| `CLIENT_URL`                                                              | required    | Web origin(s), comma-separated, e.g. `https://nestville.vercel.app`; used for CORS and email links  |
+| `AUTO_APPROVE`                                                            | recommended | `false` in production: new listings wait for an admin                                               |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`    | required    | Without them uploads go to Render's disk, which is wiped on every deploy                            |
+| `MAIL_PROVIDER`                                                           | required    | `resend` or `smtp` (`console` only logs)                                                            |
+| `MAIL_FROM`                                                               | required    | e.g. `Nestville <onboarding@resend.dev>` until you verify a domain                                  |
+| `RESEND_API_KEY` or `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` | one of them |                                                                                                     |
+| `SEED_PASSWORD`                                                           | for seeding | Strong password for seeded accounts when seeding a non-development database (never the dev default) |
+| `UPLOAD_DIR`, `MAIL_DIR`, `MONGOMS_SYSTEM_BINARY`                         | —           | Development only                                                                                    |
 
 **Web** (`apps/web/.env`, or Vercel project settings)
 
@@ -178,7 +187,7 @@ every state, reviews, a report and contact messages. Sample listings are marked 
 2. **Cloudinary**: free account; copy cloud name, API key and secret.
 3. **Resend**: API key (verify a domain later for your own sender address).
 4. **Render**: New → Blueprint → this repo (uses `render.yaml`: Singapore, free plan, health check `/api/v1/health`). Fill in the variables marked `sync: false`. Note the service URL, e.g. `https://nestville-api.onrender.com`.
-5. **Seed** once from your machine, if you want the demo data: `MONGODB_URI=… SEED_PASSWORD=… NODE_ENV=production npm run seed`.
+5. **Seed** once from your machine, if you want the demo data: `MONGODB_URI=… SEED_PASSWORD=… NODE_ENV=production npm run seed`, with a strong `SEED_PASSWORD` (never `Nestville@123`). Set both in your shell or a local `.env`, not in a committed file.
 6. **Vercel**: New Project → this repo → Root Directory `apps/web` (settings come from `apps/web/vercel.json`). Before deploying, replace both `<RENDER_URL>` placeholders in `apps/web/vercel.json` with the Render URL (no trailing slash) and commit.
 7. Set `CLIENT_URL` on Render to the Vercel URL and redeploy the API.
 8. Smoke test: sign up, search near NSEC, open a listing, list a property, approve it as admin.
@@ -203,7 +212,7 @@ web app shows a "waking up the server" notice).
 
 - `apps/api/src/seed/assets/carousel/carousel-*.jpg`: photos copied from the legacy carousel (`images *.jpg`), used **only** as dev sample data. Their origin and licence are unknown; don't use them on a public site.
 - The seed's sample listings (`isSample: true`), dummy owner phone numbers and `@nestville.dev` accounts. Don't seed sample data into the production database, or delete it before launch.
-- `apps/web/src/assets/listing/flat.jpg` (Figure 7 "Flat" card, from `nestville (1).zip`) has a visible **gettyimages** watermark, so it is a licensed stock photo. Replace it (and check `mess.jpg` / `pg.jpg`) with your own photos or icons before going public.
+- `apps/web/src/assets/listing/flat.jpg` is now a generated placeholder illustration (the original had a Getty Images watermark); `mess.jpg` and `pg.jpg` still come from the legacy project, so replace them with your own photos.
 - `apps/web/public/nest.png` (favicon) and the hero/slider images come from the legacy project; confirm you have the right to use them.
 - Hindi and Bengali strings are drafts; have a native speaker review them.
 - Terms & Conditions and Privacy Policy (`apps/web/src/pages/LegalPage.tsx`) are plain-language drafts, not legal advice; have them reviewed.

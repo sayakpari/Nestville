@@ -11,10 +11,12 @@ playwright-report/
 test-results/
 *.tsbuildinfo
 # legacy reference: keep source, never node_modules
-legacy-frontend/node_modules/
 # runtime data
 apps/api/uploads/
 apps/api/tmp/
 uploads/
 tmp/
 *.tmp.mjs
+
+# Original 2024–25 frontend: local read-only reference, not published
+legacy-frontend/

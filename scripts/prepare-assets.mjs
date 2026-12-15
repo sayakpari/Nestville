@@ -1,4 +1,5 @@
 // One-off: derives web/seed assets from the legacy images (run: node scripts/prepare-assets.mjs).
+// Needs the local legacy-frontend/ folder, which is not in the repository (.gitignore).
 // Outputs are committed, so this only needs re-running if the sources change.
 import sharp from 'sharp';
 import { mkdirSync } from 'node:fs';
