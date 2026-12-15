@@ -755,5 +755,88 @@
       "rejected": "Declined",
       "cancelled": "Cancelled"
     }
+  },
+  "reviews": {
+    "title": "Reviews",
+    "onlyTenants": "Only tenants with a signed Nestville agreement can review, so every review is from someone who lived here.",
+    "none": "No reviews yet.",
+    "more": "Show more reviews",
+    "outOf5": "{{n}} out of 5 stars",
+    "yourRating": "Your rating",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars",
+    "yourReview": "Your review",
+    "post": "Post review",
+    "pickRating": "Choose a star rating.",
+    "tooShort": "Write at least 10 characters.",
+    "thanks": "Thanks! Your review is now live."
+  },
+  "report": {
+    "open": "Report this listing",
+    "title": "Report this listing",
+    "help": "What's wrong? For example: fake photos, broker asking for commission, place doesn't exist.",
+    "send": "Send report",
+    "tooShort": "Tell us a little more (at least 5 characters).",
+    "thanks": "Thanks. Our team will look into it."
+  },
+  "admin": {
+    "title": "Admin",
+    "filter": "Filter listings",
+    "nothing": "Nothing here right now.",
+    "tabs": {
+      "listings": "Listings",
+      "reports": "Reports",
+      "reviews": "Reviews",
+      "messages": "Messages",
+      "users": "Users",
+      "stats": "Stats"
+    },
+    "listingFilter": {
+      "pending": "Waiting for approval",
+      "reported": "Reported",
+      "live": "Live",
+      "rejected": "Rejected",
+      "paused": "Paused",
+      "draft": "Drafts"
+    },
+    "approve": "Approve",
+    "reject": "Reject",
+    "takeDown": "Take down",
+    "verify": "Mark verified",
+    "unverify": "Remove verified",
+    "rejectReason": "Why? The owner will see this (optional).",
+    "reportsCount_one": "{{count}} report",
+    "reportsCount_other": "{{count}} reports",
+    "reportStatus": {
+      "open": "Open",
+      "resolved": "Resolved"
+    },
+    "resolve": "Mark resolved",
+    "reopen": "Reopen",
+    "hidden": "Hidden",
+    "hide": "Hide review",
+    "show": "Show review",
+    "markHandled": "Mark handled",
+    "markNew": "Mark as new",
+    "searchUsers": "Search by name or email",
+    "name": "Name",
+    "role": "Role",
+    "joined": "Joined",
+    "unverified": "email not verified",
+    "roles": {
+      "tenant": "Tenant",
+      "owner": "Owner",
+      "admin": "Admin"
+    },
+    "stats": {
+      "pending": "Waiting for approval",
+      "live": "Live listings",
+      "tenants": "Tenants",
+      "owners": "Owners",
+      "signed": "Signed agreements",
+      "requested": "Open requests",
+      "openReports": "Open reports",
+      "newMessages": "New messages"
+    }
   }
 }

@@ -21,6 +21,7 @@ const WizardPage = lazy(() => import('./features/wizard/WizardPage'));
 const OwnerDashboard = lazy(() => import('./pages/OwnerDashboard'));
 const TenantDashboard = lazy(() => import('./pages/TenantDashboard'));
 const AgreementPage = lazy(() => import('./pages/AgreementPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
 
 export default function App() {
   return (
@@ -74,7 +75,7 @@ export default function App() {
           path="admin"
           element={
             <RequireAuth roles={['admin']}>
-              <PlaceholderPage title="Admin" />
+              <AdminPage />
             </RequireAuth>
           }
         />

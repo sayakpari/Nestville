@@ -1,3 +1,5 @@
+import { sendMail } from '../lib/mail/mailer.js';
+import { listingStatusMail } from '../lib/mail/templates.js';
 import { Router } from 'express';
 import { isValidObjectId } from 'mongoose';
 import {
@@ -266,6 +268,20 @@ propertiesRouter.patch(
       reason,
     );
     await p.save();
+    if (isAdmin && (action === 'approve' || action === 'reject')) {
+      const owner = await User.findById(p.ownerId).select('name email').lean();
+      if (owner) {
+        void sendMail(
+          listingStatusMail(
+            owner.email,
+            owner.name,
+            p.title,
+            action === 'approve',
+            p.rejectionReason ?? undefined,
+          ),
+        );
+      }
+    }
     res.json(toCard(p.toObject() as PropertyRecord));
   }),
 );

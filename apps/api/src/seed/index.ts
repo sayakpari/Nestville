@@ -68,6 +68,13 @@ const REVIEW_TEXTS: Record<number, string[]> = {
     'Very safe and clean. Walking distance to college, so I never miss the first class.',
     'Great value for money. Rooms are cleaned regularly and the Wi-Fi works well for online classes.',
     'The owner is responsive and fixes things quickly. Would recommend it to juniors.',
+    'Hot water in the mornings, tasty dinner and a peaceful study table. Exactly what I needed.',
+    'Lady caretaker stays on site, CCTV at the gate, and the rules are clear. My parents were relieved.',
+    'Lived here for two semesters. Rent and charges were exactly as listed, no surprises.',
+    'Bus stop is two minutes away and the market is close. Very convenient for daily needs.',
+    'Clean bathrooms and the rooms get good sunlight. The roommates were friendly too.',
+    'Moving in was simple: the agreement was online and the owner gave the keys on time.',
+    'Food menu changes every week and Sunday special is great. Felt well looked after.',
   ],
   4: [
     'Good place overall. Rooms are a little small but the location and food make up for it.',
@@ -469,13 +476,19 @@ export async function seedDatabase({ log = () => undefined }: SeedOptions = {}):
   // Reviews: only from tenants with a signed agreement (the seed signs one for each reviewer).
   const review = async (slug: string, tenant: Party, rating: number, k: number, hidden = false) => {
     const texts = REVIEW_TEXTS[rating] ?? REVIEW_TEXTS[4]!;
-    await Review.create({
+    const created = await Review.create({
       propertyId: prop(slug)._id,
       tenantId: tenant._id,
       rating,
       text: texts[k % texts.length]!,
       status: hidden ? 'hidden' : 'visible',
     });
+    // Spread the dates over the past months (createdAt is immutable through Mongoose).
+    const at = daysAgo(12 + k * 17);
+    await Review.collection.updateOne(
+      { _id: created._id },
+      { $set: { createdAt: at, updatedAt: at } },
+    );
   };
   await review('garia-annapurna-girls-pg', tenant1, 5, 0);
   const plan: [slug: string, ratings: number[]][] = [

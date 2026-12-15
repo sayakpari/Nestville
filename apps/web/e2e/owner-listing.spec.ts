@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { accessToken, login, logout, pngFile } from './helpers';
+import { login, logout, pngFile } from './helpers';
 
 const TITLE = `E2E Girls PG near Garia ${Date.now().toString().slice(-5)}`;
 
@@ -85,21 +85,13 @@ test('owner lists a property through all 6 steps and the admin approves it', asy
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByRole('link', { name: TITLE })).toHaveCount(0);
 
-    const ownerToken = await accessToken(page);
-    const mine = await page.request.get('/api/v1/owner/properties', {
-      headers: { Authorization: `Bearer ${ownerToken}` },
-    });
-    const id = ((await mine.json()) as { items: { id: string; title: string }[] }).items.find(
-      (i) => i.title === TITLE,
-    )!.id;
-
     await logout(page);
     await login(page, 'admin@nestville.dev');
-    const res = await page.request.patch(`/api/v1/properties/${id}/status`, {
-      headers: { Authorization: `Bearer ${await accessToken(page)}` },
-      data: { action: 'approve' },
-    });
-    expect(res.ok()).toBe(true);
+    await page.goto('/admin');
+    const row = page.getByRole('listitem').filter({ hasText: TITLE });
+    await expect(row).toBeVisible();
+    await row.getByRole('button', { name: 'Approve' }).click();
+    await expect(row).toHaveCount(0);
   }
 
   await page.goto('/search?q=Garia');

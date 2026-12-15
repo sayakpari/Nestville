@@ -14,6 +14,8 @@ import PhotoGallery from '../components/property/PhotoGallery';
 import CostBreakdown from '../components/property/CostBreakdown';
 import VideoSection from '../components/property/VideoSection';
 import TenantActions from '../components/engagement/TenantActions';
+import ReviewsSection from '../components/property/ReviewsSection';
+import ReportButton from '../components/property/ReportButton';
 
 const TourViewer = lazy(() => import('../components/property/TourViewer'));
 const LocationMap = lazy(() => import('../components/property/LocationMap'));
@@ -89,6 +91,7 @@ function PropertyView({ p }: { p: PropertyDetail }) {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
+  const { user } = useAuth();
   const collegeSelectId = useId();
   const fromInst = institutions.find(
     (i) => i.id === (params.get('near') ?? p.nearestInstitutionId),
@@ -455,6 +458,7 @@ function PropertyView({ p }: { p: PropertyDetail }) {
                 </>
               )}
             </section>
+            <ReviewsSection p={p} className={card} />
           </div>
 
           <aside className="lg:col-span-1">
@@ -502,6 +506,7 @@ function PropertyView({ p }: { p: PropertyDetail }) {
                 />
               </div>
               <OwnerBox p={p} />
+              {user && !p.viewer.isOwner && <ReportButton propertyId={p.id} />}
             </div>
           </aside>
         </div>

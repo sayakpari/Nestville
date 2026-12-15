@@ -8,6 +8,7 @@ const contactMessageSchema = new Schema(
     city: String,
     message: { type: String, required: true, maxlength: 2000 },
     userId: { type: Schema.Types.ObjectId, ref: 'User', default: null },
+    handled: { type: Boolean, default: false, index: true },
   },
   { timestamps: true },
 );

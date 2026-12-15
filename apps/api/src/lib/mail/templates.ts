@@ -40,3 +40,17 @@ export const enquiryMail = (
   subject: `Nestville: new message about ${propertyTitle}`,
   text: `Hi ${name},\n\n${fromName} wrote about "${propertyTitle}":\n\n"${text}"\n\nReply here: ${link(path)}${sign}`,
 });
+
+export const listingStatusMail = (
+  to: string,
+  name: string,
+  title: string,
+  approved: boolean,
+  reason?: string,
+): MailMessage => ({
+  to,
+  subject: approved ? `Nestville: "${title}" is live` : `Nestville: "${title}" needs changes`,
+  text: approved
+    ? `Hi ${name},\n\nGood news: your listing "${title}" was approved and tenants can now find it in search.\n\nManage it here: ${link('/owner')}${sign}`
+    : `Hi ${name},\n\nYour listing "${title}" was not approved yet.\nReason: ${reason ?? 'Please review your listing details.'}\n\nFix it and resubmit here: ${link('/owner')}${sign}`,
+});

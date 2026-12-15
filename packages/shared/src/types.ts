@@ -292,5 +292,38 @@ export interface AdminStats {
   agreements: Record<string, number>;
   openReports: number;
   contactMessages: number;
+  newContactMessages: number;
   reviews: number;
+  hiddenReviews: number;
+}
+
+export interface AdminReview extends Review {
+  property: { id: string; title: string };
+}
+
+export interface ContactMessageItem {
+  id: string;
+  name: string;
+  email: string;
+  mobile?: string;
+  city?: string;
+  message: string;
+  handled: boolean;
+  createdAt: string;
+}
+
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  emailVerified: boolean;
+  createdAt: string;
+}
+
+export interface AdminListing extends PropertyCard {
+  owner: { id: string; name: string; email: string };
+  rejectionReason: string | null;
+  openReports: number;
+  updatedAt: string;
 }
