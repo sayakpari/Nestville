@@ -210,7 +210,7 @@ web app shows a "waking up the server" notice).
 
 ## To replace before launch
 
-- `apps/api/src/seed/assets/carousel/carousel-*.jpg`: photos copied from the legacy carousel (`images *.jpg`), used **only** as dev sample data. Their origin and licence are unknown; don't use them on a public site.
+- `docs/screenshots/*.png` and `docs/lighthouse/` were captured while the seed still used legacy carousel photos of unknown licence (since removed; the seed now generates its own illustrations). Retake the screenshots.
 - The seed's sample listings (`isSample: true`), dummy owner phone numbers and `@nestville.dev` accounts. Don't seed sample data into the production database, or delete it before launch.
 - `apps/web/src/assets/listing/flat.jpg` is now a generated placeholder illustration (the original had a Getty Images watermark); `mess.jpg` and `pg.jpg` still come from the legacy project, so replace them with your own photos.
 - `apps/web/public/nest.png` (favicon) and the hero/slider images come from the legacy project; confirm you have the right to use them.
