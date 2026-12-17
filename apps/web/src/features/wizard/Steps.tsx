@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FaHome } from 'react-icons/fa';
 import {
   AMENITIES,
+  CITY_STATES,
   HIGHLIGHTS,
   NEARBY_KINDS,
   costBreakdown,
@@ -226,6 +227,22 @@ export function Step4() {
     if (n) setValue('nearestInstitutionId', n.inst.id, { shouldDirty: true });
   }, [location, institutions, instId, setValue]);
 
+  // When the owner picks a college, fill city and state from it unless they typed their own
+  // city, so an owner in Hyderabad doesn't have to overwrite the "Kolkata, West Bengal" default.
+  const city = useWatch({ control, name: 'address.city' });
+  const onCollegeChange = (id: string) => {
+    const picked = institutions.find((i) => i.id === id);
+    if (!picked || picked.city === city) return;
+    if (city && !(city in CITY_STATES)) return;
+    setValue('address.city', picked.city, { shouldDirty: true });
+    const state = CITY_STATES[picked.city];
+    if (state) setValue('address.state', state, { shouldDirty: true });
+  };
+
+  // Colleges grouped by city for the select.
+  const byCity = new Map<string, typeof institutions>();
+  for (const i of institutions) byCity.set(i.city, [...(byCity.get(i.city) ?? []), i]);
+
   const distance = college && location ? haversineKm(location, college.location) : null;
 
   return (
@@ -272,13 +289,20 @@ export function Step4() {
             key={institutions.length}
             id={selectId}
             className={inputCls}
-            {...register('nearestInstitutionId')}
+            {...register('nearestInstitutionId', {
+              onChange: (e: React.ChangeEvent<HTMLSelectElement>) =>
+                onCollegeChange(e.target.value),
+            })}
           >
             <option value="">{t('wizard.step4.noCollege')}</option>
-            {institutions.map((i) => (
-              <option key={i.id} value={i.id}>
-                {i.name}
-              </option>
+            {[...byCity].map(([cityName, list]) => (
+              <optgroup key={cityName} label={cityName}>
+                {list.map((i) => (
+                  <option key={i.id} value={i.id}>
+                    {i.name}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
           {distance !== null && (

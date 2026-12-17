@@ -26,7 +26,8 @@ function Footer() {
     { to: '/search?q=Garia', label: t('footer.nearNsec') },
     { to: '/search?q=Jadavpur', label: t('footer.nearJu') },
     { to: '/search?q=Salt%20Lake', label: t('footer.nearSaltLake') },
-    { to: '/search?q=College%20Street', label: t('footer.nearCollegeStreet') },
+    { to: '/search?q=Kukatpally', label: t('footer.nearJntuh') },
+    { to: '/search?q=Gachibowli', label: t('footer.nearGachibowli') },
     { to: '/search?type=pg&gender=female', label: t('footer.girlsPg') },
     { to: '/search?type=mess', label: t('footer.messes') },
   ];

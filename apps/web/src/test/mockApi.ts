@@ -53,6 +53,7 @@ export const sampleUser = (over: Record<string, unknown> = {}) => ({
   phone: null,
   role: 'tenant',
   emailVerified: true,
+  isDemo: false,
   tenantProfile: { occupation: 'student' },
   savedProperties: [],
   createdAt: new Date().toISOString(),

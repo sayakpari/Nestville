@@ -9,6 +9,7 @@ import { dashboardPath, useAuth } from '../auth/context';
 import { applyApiError } from '../lib/forms';
 import FormError from '../components/FormError';
 import InstitutionAutocomplete from '../components/InstitutionAutocomplete';
+import DemoLogin from '../components/DemoLogin';
 
 // Ported from legacy-frontend/src/components/Login.jsx: purple page, white card, Login | SignUp
 // tabs and the same input/button classes – now wired to the API with validation.
@@ -103,6 +104,7 @@ function LoginForm({ onSwitch }: { onSwitch: () => void }) {
           {t('auth.signUpNow')}
         </button>
       </p>
+      <DemoLogin />
     </form>
   );
 }

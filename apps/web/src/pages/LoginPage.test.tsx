@@ -1,6 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { DEMO_ACCOUNTS, DEMO_PASSWORD } from '@nestville/shared';
 import LoginPage from './LoginPage';
 import { renderWithProviders } from '../test/renderWithProviders';
 import { mockApi, route, sampleUser } from '../test/mockApi';
@@ -28,6 +29,26 @@ describe('LoginPage', () => {
     await user.click(screen.getByRole('button', { name: 'Login' }));
     expect(await screen.findByText('Enter a valid email address')).toBeInTheDocument();
     expect(calls.some((c) => c.path === '/auth/login')).toBe(false);
+  });
+
+  it('signs in to the demo owner account in one click', async () => {
+    const user = userEvent.setup();
+    const { calls } = mockApi(
+      route('POST', '/auth/login', () => ({
+        body: { user: sampleUser({ role: 'owner', isDemo: true }), accessToken: 'tok' },
+      })),
+    );
+    renderWithProviders(<LoginPage />, {
+      route: '/login',
+      path: '/login',
+      extraRoutes: [{ path: '/owner', element: <Dest label="owner dashboard" /> }],
+    });
+    await user.click(screen.getByRole('button', { name: 'Demo owner' }));
+    expect(await screen.findByText('owner dashboard')).toBeInTheDocument();
+    expect(calls.find((c) => c.path === '/auth/login')?.body).toEqual({
+      email: DEMO_ACCOUNTS.owner,
+      password: DEMO_PASSWORD,
+    });
   });
 
   it('logs in and shows server errors', async () => {

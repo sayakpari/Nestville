@@ -25,11 +25,12 @@
     "nearNsec": "PGs near NSEC, Garia",
     "nearJu": "PGs near Jadavpur University",
     "nearSaltLake": "PGs near Salt Lake Sector V",
-    "nearCollegeStreet": "PGs near College Street",
-    "girlsPg": "Girls' PGs in Kolkata",
-    "messes": "Messes in Kolkata",
+    "girlsPg": "Girls' PGs",
+    "messes": "Messes near colleges",
     "credits": "Final-year B.Tech project (CSBS), Netaji Subhash Engineering College, 2024–25 · Sayak Pari, Juhi Kumari, Akash Kumar · Guide: Dr. Priyajit Biswas",
-    "copyright": "© {{year}} Nestville. All rights reserved."
+    "copyright": "© {{year}} Nestville. All rights reserved.",
+    "nearJntuh": "PGs near JNTU Hyderabad",
+    "nearGachibowli": "PGs in Gachibowli, Hyderabad"
   },
   "about": {
     "title": "About Nestville",
@@ -55,7 +56,7 @@
     "loading": "Loading…",
     "skipToContent": "Skip to main content",
     "pleaseWait": "Please wait…",
-    "waking": "Waking up the server… the first load can take up to a minute.",
+    "waking": "Waking up the server, this can take up to a minute…",
     "loadError": "Could not load. Please try again.",
     "retry": "Try again",
     "optional": "optional",
@@ -109,7 +110,12 @@
     "verified": "Your email address is verified. Thank you!",
     "verifyBanner": "Please verify your email address – we sent you a link.",
     "resend": "Resend link",
-    "resent": "Sent! Check your inbox."
+    "resent": "Sent! Check your inbox.",
+    "demoTitle": "Just looking around? Try a demo account",
+    "demoStudent": "Demo student",
+    "demoOwner": "Demo owner",
+    "demoHint": "Shared accounts with sample data, reset regularly.",
+    "demoBanner": "You're using a shared demo account. Anyone can see what you add here, and it is reset regularly."
   },
   "occupation": {
     "student": "Student",
