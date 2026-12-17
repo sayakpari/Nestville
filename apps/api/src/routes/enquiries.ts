@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { Types } from 'mongoose';
-import rateLimit from 'express-rate-limit';
+import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import {
   ENQUIRY_STATUSES,
   enquiryCreateSchema,
@@ -23,7 +23,8 @@ const messageLimiter = rateLimit({
   limit: isTest ? 1000 : 30,
   standardHeaders: 'draft-8',
   legacyHeaders: false,
-  keyGenerator: (req) => req.user?.id ?? req.ip ?? 'anon',
+  // Signed-in users are limited per account; anyone else per IP (IPv6 grouped by /56 subnet).
+  keyGenerator: (req) => req.user?.id ?? ipKeyGenerator(req.ip ?? 'anon'),
   handler: (_req, _res, next) =>
     next(new HttpError(429, 'You are sending messages too quickly. Please wait a little.')),
 });
