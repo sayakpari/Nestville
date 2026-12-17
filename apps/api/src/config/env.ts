@@ -14,6 +14,11 @@ const bool = z
 const EnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(4000),
+  /**
+   * Proxy hops in front of the API, for req.ip (rate limits) and secure cookies: 1 on Render
+   * alone, 2 when browsers come through the Vercel rewrite and then Render's load balancer.
+   */
+  TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(1),
   /** Optional in development: `npm run dev` falls back to a local or in-memory MongoDB. */
   MONGODB_URI: z.string().optional(),
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),

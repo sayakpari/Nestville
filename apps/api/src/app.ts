@@ -24,8 +24,9 @@ import { authenticate } from './middleware/auth.js';
 export function createApp() {
   const app = express();
 
-  // Behind Render's (and Vercel's rewrite) proxy: needed for secure cookies and rate-limit IPs.
-  app.set('trust proxy', 1);
+  // Behind Render's load balancer (and Vercel's rewrite): needed for secure cookies and so rate
+  // limits see the visitor's IP rather than a proxy's. See TRUST_PROXY in config/env.ts.
+  app.set('trust proxy', env.TRUST_PROXY);
   app.disable('x-powered-by');
 
   // Images are served same-origin via the proxy; allow cross-origin reads for direct API use.

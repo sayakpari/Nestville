@@ -21,26 +21,26 @@ services:
       - key: MONGOMS_DISABLE_POSTINSTALL
         value: '1'
       - key: MONGODB_URI
-        sync: false # Atlas connection string, typed in the Render dashboard
+        sync: false # Atlas connection string ending in /nestville, typed in the Render dashboard
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_REFRESH_SECRET
         generateValue: true
       - key: CLIENT_URL
-        sync: false # e.g. https://nestville.vercel.app
+        sync: false # e.g. https://nestville.vercel.app (no trailing slash)
+      # New listings wait for an admin; the public demo owner's go live at once (see DEMO_ACCOUNTS).
       - key: AUTO_APPROVE
         value: 'false'
+      # Proxy hops in front of the API (Vercel rewrite + Render load balancer); see config/env.ts.
+      - key: TRUST_PROXY
+        value: '1'
       - key: CLOUDINARY_CLOUD_NAME
         sync: false
       - key: CLOUDINARY_API_KEY
         sync: false
       - key: CLOUDINARY_API_SECRET
         sync: false
+      # Emails (verification, password reset, notifications) are written to the Render log for
+      # now. Switch to resend + RESEND_API_KEY + MAIL_FROM once you have a verified domain.
       - key: MAIL_PROVIDER
-        value: resend
-      - key: MAIL_FROM
-        sync: false # e.g. Nestville <onboarding@resend.dev> until you verify a domain
-      - key: RESEND_API_KEY
-        sync: false
-      - key: SEED_PASSWORD
-        sync: false # only needed if you run the seed against production
+        value: console

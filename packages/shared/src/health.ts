@@ -4,4 +4,6 @@ export interface HealthResponse {
   uptimeSeconds: number;
   version: string;
   time: string;
+  /** The caller's IP as the API sees it (checks the TRUST_PROXY setting behind proxies). */
+  clientIp?: string;
 }
