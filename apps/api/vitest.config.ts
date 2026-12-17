@@ -3,10 +3,13 @@ import { parseEnv } from 'node:util';
 import { defineConfig } from 'vitest/config';
 
 // Tests never read the real .env, except MONGOMS_* (where the local mongod binary lives on
-// machines that need it, e.g. Windows with Smart App Control).
+// machines that need it) and TEST_MONGODB_URI (run against a real server instead, e.g. Atlas on
+// Windows with Smart App Control, which blocks the downloaded mongod; see test/helpers/db.ts).
 const local = existsSync('.env') ? parseEnv(readFileSync('.env', 'utf8')) : {};
 const mongoms = Object.fromEntries(
-  Object.entries(local).filter(([k, v]) => k.startsWith('MONGOMS_') && v),
+  Object.entries(local).filter(
+    ([k, v]) => (k.startsWith('MONGOMS_') || k === 'TEST_MONGODB_URI') && v,
+  ),
 ) as Record<string, string>;
 
 export default defineConfig({
