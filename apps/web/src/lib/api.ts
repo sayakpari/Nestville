@@ -33,6 +33,70 @@ export function onSlowRequests(fn: Listener) {
 }
 const emitSlow = () => listeners.forEach((l) => l(pendingSlow > 0));
 
+// ---- waking a sleeping server --------------------------------------------------------
+// The free Render plan sleeps after 15 idle minutes and takes up to a minute to start. While it
+// starts, the Vercel proxy may answer 502/503/504 (or the connection fails). Instead of showing
+// an error, wait for /health with the "waking up" banner on, then retry once.
+const WAKE_TIMEOUT_MS = 90_000;
+const WAKE_POLL_MS = 3_000;
+let waking: Promise<boolean> | null = null;
+
+/** A proxy error page rather than an answer from our API (which always sends JSON errors). */
+const isColdStart = (res: Response) =>
+  (res.status === 502 || res.status === 503 || res.status === 504) &&
+  !(res.headers.get('content-type') ?? '').includes('application/json');
+
+/** Polls /health until the API answers (true) or 90 s pass / the browser is offline (false). */
+export function waitForServer(): Promise<boolean> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return Promise.resolve(false);
+  }
+  waking ??= (async () => {
+    pendingSlow += 1;
+    emitSlow();
+    try {
+      const deadline = Date.now() + WAKE_TIMEOUT_MS;
+      while (Date.now() < deadline) {
+        try {
+          const res = await fetch(`${API_BASE}/health`, { cache: 'no-store' });
+          if (res.ok) return true;
+        } catch {
+          /* still starting, try again */
+        }
+        await new Promise((r) => setTimeout(r, WAKE_POLL_MS));
+      }
+      return false;
+    } finally {
+      pendingSlow -= 1;
+      emitSlow();
+      waking = null;
+    }
+  })();
+  return waking;
+}
+
+const WOKE_MESSAGE = 'The server was waking up. Please try again.';
+
+/**
+ * rawFetch that survives a cold start. `retryable` requests (GETs, the session refresh) are sent
+ * again once the server is up; others are not repeated, since the first try may have reached it.
+ */
+async function send(path: string, init: RequestInit, retryable: boolean): Promise<Response> {
+  let res: Response;
+  try {
+    res = await rawFetch(path, init);
+  } catch (err) {
+    if (!(await waitForServer())) throw err;
+    if (!retryable) throw new ApiError(503, 'WOKE', WOKE_MESSAGE);
+    return rawFetch(path, init);
+  }
+  if (isColdStart(res) && (await waitForServer())) {
+    if (!retryable) throw new ApiError(503, 'WOKE', WOKE_MESSAGE);
+    return rawFetch(path, init);
+  }
+  return res;
+}
+
 // ---- session expiry hook (AuthProvider clears the user) --------------------------------
 let onAuthLost: (() => void) | null = null;
 export const setOnAuthLost = (fn: (() => void) | null) => {
@@ -44,7 +108,7 @@ let refreshing: Promise<AuthResponse | null> | null = null;
 export function refreshSession(): Promise<AuthResponse | null> {
   refreshing ??= (async () => {
     try {
-      const res = await rawFetch('/auth/refresh', { method: 'POST' });
+      const res = await send('/auth/refresh', { method: 'POST' }, true);
       if (!res.ok || res.status === 204) {
         setAccessToken(null);
         return null;
@@ -124,10 +188,12 @@ export async function api<T>(path: string, opts: RequestOptions = {}): Promise<T
   }
   const payload =
     body instanceof FormData ? body : body !== undefined ? JSON.stringify(body) : undefined;
+  const method = (init.method ?? 'GET').toUpperCase();
   let res: Response;
   try {
-    res = await rawFetch(url, { ...init, body: payload });
-  } catch {
+    res = await send(url, { ...init, body: payload }, method === 'GET' || method === 'HEAD');
+  } catch (err) {
+    if (err instanceof ApiError) throw err;
     throw new ApiError(
       0,
       'NETWORK',
