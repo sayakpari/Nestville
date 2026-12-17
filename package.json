@@ -21,6 +21,8 @@
     "format:check": "prettier --check .",
     "seed": "npm run seed -w @nestville/api",
     "demo:reset": "npm run demo:reset -w @nestville/api",
+    "seed:prod": "npm run seed:prod -w @nestville/api",
+    "demo:reset:prod": "npm run demo:reset:prod -w @nestville/api",
     "prepare": "husky",
     "e2e": "npm run e2e -w @nestville/web",
     "clean": "rimraf apps/api/dist apps/web/dist apps/api/uploads apps/api/tmp"

@@ -14,6 +14,8 @@
     "test": "vitest run",
     "seed": "tsx src/seed/run.ts",
     "demo:reset": "tsx src/seed/reset-demo.ts",
+    "seed:prod": "tsx --env-file=.env.production src/seed/run.ts",
+    "demo:reset:prod": "tsx --env-file=.env.production src/seed/reset-demo.ts",
     "clean": "rimraf dist uploads tmp"
   },
   "devDependencies": {
