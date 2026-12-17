@@ -14,6 +14,16 @@ healthRouter.get('/', (req, res) => {
     time: new Date().toISOString(),
     clientIp: req.ip,
   };
+  // ?proxy=1: the X-Forwarded-For chain, to count the proxy hops for TRUST_PROXY. It only shows
+  // the caller's own IP and the proxies' addresses.
+  if (req.query.proxy === '1') {
+    const xff = req.headers['x-forwarded-for'];
+    body.forwardedFor = (Array.isArray(xff) ? xff.join(',') : (xff ?? ''))
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    body.trustProxy = Number(req.app.get('trust proxy'));
+  }
   // Always 200 so Render's health check passes while Mongo reconnects; `status` tells the truth.
   res.json(body);
 });
