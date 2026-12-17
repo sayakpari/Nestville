@@ -29,6 +29,8 @@ const userSchema = new Schema(
     passwordHash: { type: String, required: true, select: false },
     role: { type: String, enum: ROLES, required: true, default: 'tenant' },
     emailVerified: { type: Boolean, default: false },
+    /** Shared public demo account (set only by the seed): profile and password are locked. */
+    isDemo: { type: Boolean, default: false },
     tenantProfile: { type: tenantProfileSchema, default: null },
     savedProperties: [{ type: Schema.Types.ObjectId, ref: 'Property' }],
     /** Hashed refresh tokens, one per signed-in device (max 5), rotated on every refresh. */

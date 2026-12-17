@@ -141,3 +141,23 @@ export const GUEST_FAVOURITE = { minRating: 4.7, minReviews: 10 } as const;
 /** Project address used on Contact / Footer (from the project report). */
 export const PROJECT_ADDRESS =
   'Netaji Subhash Engineering College, Techno City, Garia, Kolkata 700152';
+
+/**
+ * Public demo accounts for recruiters and visitors (shown on the login page and in the README).
+ * The password is public on purpose: the API stops these accounts from changing their name,
+ * phone or password, and `npm run demo:reset` puts their data back to the seeded state.
+ */
+export const DEMO_ACCOUNTS = {
+  student: 'demo.student@nestville.dev',
+  owner: 'demo.owner@nestville.dev',
+} as const;
+export const DEMO_PASSWORD = 'Demo@2026';
+/** The demo owner's listings go live without review, so cap how many can exist at once. */
+export const DEMO_OWNER_MAX_LISTINGS = 10;
+
+/** Cities Nestville covers, with their state (the listing wizard fills the state from the city). */
+export const CITY_STATES: Record<string, string> = {
+  Kolkata: 'West Bengal',
+  Howrah: 'West Bengal',
+  Hyderabad: 'Telangana',
+};

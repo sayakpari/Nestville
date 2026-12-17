@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "seed": "tsx src/seed/run.ts",
+    "demo:reset": "tsx src/seed/reset-demo.ts",
     "clean": "rimraf dist uploads tmp"
   },
   "devDependencies": {

@@ -1,0 +1,47 @@
+name: Nightly demo reset
+
+# Puts the two public demo accounts (and only them) back to their seeded state every night, so
+# whatever visitors add with them doesn't pile up. Needs repository secrets (Settings → Secrets
+# and variables → Actions): MONGODB_URI (production Atlas string) and the three CLOUDINARY_*
+# values. Without MONGODB_URI the job skips itself.
+
+on:
+  schedule:
+    - cron: '30 21 * * *' # 03:00 IST
+  workflow_dispatch:
+
+concurrency:
+  group: demo-reset
+  cancel-in-progress: false
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NODE_ENV: production
+      MONGOMS_DISABLE_POSTINSTALL: '1'
+      MONGODB_URI: ${{ secrets.MONGODB_URI }}
+      CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+      CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+      CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+    steps:
+      - name: Skip when not configured
+        if: env.MONGODB_URI == ''
+        run: echo "MONGODB_URI secret not set; nothing to reset."
+      - uses: actions/checkout@v4
+        if: env.MONGODB_URI != ''
+      - uses: actions/setup-node@v4
+        if: env.MONGODB_URI != ''
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+        if: env.MONGODB_URI != ''
+      - name: Reset demo accounts
+        if: env.MONGODB_URI != ''
+        # The API config insists on JWT secrets even for scripts; the reset never uses them.
+        run: |
+          export JWT_SECRET="$(openssl rand -hex 32)"
+          export JWT_REFRESH_SECRET="$(openssl rand -hex 32)"
+          npm run demo:reset

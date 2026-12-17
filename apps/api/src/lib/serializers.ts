@@ -10,6 +10,7 @@ export function toPublicUser(u: UserDoc): PublicUser {
     phone: u.phone ?? null,
     role: u.role,
     emailVerified: u.emailVerified,
+    isDemo: Boolean(u.isDemo),
     tenantProfile: tp
       ? {
           occupation: tp.occupation,

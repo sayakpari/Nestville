@@ -1,5 +1,5 @@
 /**
- * Seed colleges and offices. Coordinates come from OpenStreetMap (Nominatim lookup, Dec 2026);
+ * Seed colleges and offices in Kolkata and Hyderabad. Coordinates come from OpenStreetMap (Nominatim lookup, Dec 2026);
  * the OSM object for each is listed in DECISIONS.md. GeoJSON order is [lng, lat].
  */
 export const INSTITUTIONS = [
@@ -82,6 +82,53 @@ export const INSTITUTIONS = [
     address: 'Botanic Garden Road, Shibpur, Howrah 711103',
     lat: 22.5551,
     lng: 88.3058,
+  },
+  // ── Hyderabad (OpenStreetMap / Nominatim, Dec 2026: JNTUH way 493740300, OU way 29252760,
+  //    IIIT-H way 31355320, UoH relation 5314381, Cyber Towers way 31521331) ──
+  {
+    shortName: 'JNTUH',
+    name: 'Jawaharlal Nehru Technological University Hyderabad',
+    type: 'college',
+    address: 'Kukatpally Housing Board Colony, Kukatpally, Hyderabad 500085',
+    city: 'Hyderabad',
+    lat: 17.4931,
+    lng: 78.3914,
+  },
+  {
+    shortName: 'OU',
+    name: 'Osmania University',
+    type: 'college',
+    address: 'Osmania University Road, Amberpet, Hyderabad 500007',
+    city: 'Hyderabad',
+    lat: 17.4113,
+    lng: 78.5274,
+  },
+  {
+    shortName: 'IIIT-H',
+    name: 'International Institute of Information Technology, Hyderabad',
+    type: 'college',
+    address: 'Professor CR Rao Road, Gachibowli, Hyderabad 500032',
+    city: 'Hyderabad',
+    lat: 17.4452,
+    lng: 78.3483,
+  },
+  {
+    shortName: 'UoH',
+    name: 'University of Hyderabad',
+    type: 'college',
+    address: 'Prof. C.R. Rao Road, Gachibowli, Hyderabad 500046',
+    city: 'Hyderabad',
+    lat: 17.4584,
+    lng: 78.3333,
+  },
+  {
+    shortName: 'HITEC City',
+    name: 'HITEC City IT Hub, Madhapur',
+    type: 'office',
+    address: 'Cyber Towers, HITEC City, Madhapur, Hyderabad 500081',
+    city: 'Hyderabad',
+    lat: 17.4432,
+    lng: 78.3876,
   },
 ] as const;
 

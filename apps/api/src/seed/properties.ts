@@ -9,7 +9,8 @@ type Near = [
 /** Compact description of one sample listing; expanded into a full Property by the seed. */
 export interface SampleSpec {
   slug: string;
-  owner: 1 | 2 | 3;
+  /** 1–3: the sample owners; 'demo': the public demo owner account (see DEMO_ACCOUNTS). */
+  owner: 1 | 2 | 3 | 'demo';
   title: string;
   description: string;
   type: 'mess' | 'pg' | 'flat' | 'other';
@@ -20,6 +21,8 @@ export interface SampleSpec {
   landmark: string;
   pin: string;
   city?: string;
+  /** Defaults from the city: Telangana for Hyderabad, West Bengal otherwise. */
+  state?: string;
   lat: number;
   lng: number;
   near: InstitutionShort;
@@ -89,6 +92,57 @@ const SHIBPUR: Near[] = [
 ];
 
 const STD = ['study-table', 'wardrobe', 'geyser'];
+
+// Hyderabad (metro stations on the Red and Blue lines; distances are approximate).
+const KPHB: Near[] = [
+  ['metro', 'KPHB Colony Metro', 0.6],
+  ['metro', 'JNTU College Metro', 1.1],
+  ['bus', 'KPHB bus stop', 0.3],
+  ['market', 'KPHB Road No. 1 market', 0.5],
+  ['pharmacy', 'Neighbourhood pharmacy', 0.2],
+  ['clinic', 'Local clinic', 0.8],
+];
+const TARNAKA: Near[] = [
+  ['metro', 'Tarnaka Metro', 0.4],
+  ['bus', 'Tarnaka bus stop', 0.3],
+  ['market', 'Tarnaka market', 0.5],
+  ['pharmacy', 'Neighbourhood pharmacy', 0.2],
+  ['clinic', 'Local clinic', 0.7],
+];
+const ADIKMET: Near[] = [
+  ['bus', 'Adikmet bus stop', 0.3],
+  ['metro', 'Tarnaka Metro', 2.6],
+  ['market', 'Vidyanagar market', 0.8],
+  ['grocery', 'Local grocery', 0.1],
+  ['clinic', 'Local clinic', 0.6],
+];
+const GACHIBOWLI: Near[] = [
+  ['bus', 'Gachibowli bus stop', 0.5],
+  ['metro', 'Raidurg Metro', 4.2],
+  ['grocery', 'Local supermarket', 0.2],
+  ['market', 'Gachibowli market', 0.9],
+  ['clinic', 'Local clinic', 0.6],
+];
+const GOPANPALLY: Near[] = [
+  ['bus', 'Gopanpally bus stop', 0.4],
+  ['auto', 'HCU main gate auto stand', 1.0],
+  ['grocery', 'Local grocery', 0.3],
+  ['clinic', 'Local clinic', 1.2],
+];
+const MADHAPUR: Near[] = [
+  ['metro', 'HITEC City Metro', 0.9],
+  ['metro', 'Durgam Cheruvu Metro', 1.3],
+  ['bus', 'Madhapur bus stop', 0.3],
+  ['grocery', 'Local supermarket', 0.2],
+  ['pharmacy', 'Neighbourhood pharmacy', 0.3],
+  ['clinic', 'Local clinic', 0.9],
+];
+const KONDAPUR: Near[] = [
+  ['bus', 'Kondapur bus stop', 0.4],
+  ['metro', 'HITEC City Metro', 2.4],
+  ['grocery', 'Local supermarket', 0.2],
+  ['clinic', 'Local clinic', 0.8],
+];
 
 export const SAMPLE_PROPERTIES: SampleSpec[] = [
   // ── Garia / NSEC ──
@@ -1047,5 +1101,264 @@ export const SAMPLE_PROPERTIES: SampleSpec[] = [
     amenities: ['wifi'],
     highlights: [],
     nearby: SALTLAKE,
+  },
+  // ── Hyderabad ──
+  {
+    slug: 'kphb-sai-boys-pg',
+    owner: 'demo',
+    near: 'JNTUH',
+    title: 'Sri Sai Boys PG, KPHB Colony',
+    description:
+      'A clean boys PG ten minutes on foot from JNTU Hyderabad and close to KPHB Colony metro. South Indian breakfast and dinner, a quiet study floor and fast Wi-Fi for project work.',
+    type: 'pg',
+    space: 'shared',
+    gender: 'male',
+    locality: 'KPHB Colony',
+    street: 'KPHB Road No. 4',
+    landmark: 'Behind KPHB Colony metro station',
+    pin: '500072',
+    city: 'Hyderabad',
+    lat: 17.4938,
+    lng: 78.401,
+    occ: [
+      [2, 8500, 8500, 2],
+      [3, 7000, 7000, 3],
+    ],
+    food: ['both', 2, 2500],
+    electricity: 'included',
+    wifi: 'free',
+    closing: '23:00',
+    visitors: 'daytime',
+    security: ['cctv', 'gatedEntry'],
+    amenities: ['wifi', 'ro-water', 'power-backup', 'washing-machine', 'housekeeping', ...STD],
+    highlights: ['near-college', 'well-connected'],
+    nearby: KPHB,
+    verified: true,
+  },
+  {
+    slug: 'kukatpally-lakshmi-ladies-hostel',
+    owner: 1,
+    near: 'JNTUH',
+    title: 'Lakshmi Ladies Hostel, Kukatpally',
+    description:
+      'A ladies hostel for JNTU students with a resident warden, biometric entry and home-style vegetarian meals. Rooms are cleaned daily and there is a reading room on the ground floor.',
+    type: 'pg',
+    space: 'shared',
+    gender: 'female',
+    locality: 'Kukatpally',
+    street: 'Vivekananda Nagar Road',
+    landmark: 'Near JNTU main gate',
+    pin: '500085',
+    city: 'Hyderabad',
+    lat: 17.4872,
+    lng: 78.3945,
+    occ: [
+      [2, 9000, 9000, 1],
+      [3, 7500, 7500, 4],
+    ],
+    food: ['veg', 3, 0],
+    electricity: 'included',
+    wifi: 'free',
+    closing: '21:30',
+    visitors: 'family-only',
+    security: ['cctv', 'femaleCaretaker', 'biometricEntry', 'gatedEntry'],
+    amenities: ['wifi', 'ro-water', 'power-backup', 'washing-machine', 'housekeeping', ...STD],
+    highlights: ['women-safe', 'homely-food'],
+    nearby: KPHB,
+    verified: true,
+  },
+  {
+    slug: 'tarnaka-girls-pg',
+    owner: 'demo',
+    near: 'OU',
+    title: 'Tarnaka Girls PG near Osmania University',
+    description:
+      'A friendly girls PG near Tarnaka metro, a short auto ride from the Osmania University campus. Lady caretaker on site, vegetarian meals and a 9:30 pm gate time.',
+    type: 'pg',
+    space: 'shared',
+    gender: 'female',
+    locality: 'Tarnaka',
+    street: 'Street No. 8, Tarnaka',
+    landmark: 'Near Tarnaka metro station',
+    pin: '500017',
+    city: 'Hyderabad',
+    lat: 17.4282,
+    lng: 78.537,
+    occ: [
+      [2, 7500, 7500, 2],
+      [3, 6000, 6000, 2],
+    ],
+    food: ['veg', 3, 2000],
+    electricity: ['metered', 9],
+    inverter: 200,
+    wifi: 300,
+    closing: '21:30',
+    visitors: 'family-only',
+    security: ['cctv', 'femaleCaretaker', 'gatedEntry'],
+    amenities: ['wifi', 'ro-water', 'power-backup', ...STD],
+    highlights: ['women-safe', 'well-connected'],
+    nearby: TARNAKA,
+  },
+  {
+    slug: 'adikmet-2bhk-flat',
+    owner: 2,
+    near: 'OU',
+    title: 'Semi-furnished 2BHK in Adikmet',
+    description:
+      'A semi-furnished 2BHK for three or four students, close to Osmania University and Vidyanagar. Two bathrooms, a kitchen with a fridge, and covered parking for two-wheelers.',
+    type: 'flat',
+    space: 'entire',
+    gender: 'any',
+    locality: 'Adikmet',
+    street: 'Adikmet Main Road',
+    landmark: 'Near Adikmet bus stop',
+    pin: '500044',
+    city: 'Hyderabad',
+    lat: 17.404,
+    lng: 78.516,
+    occ: [[1, 16000, 32000, 1]],
+    food: ['none', 0, 0],
+    electricity: ['metered', 8],
+    wifi: 700,
+    maintenance: 1500,
+    closing: null,
+    visitors: 'any',
+    security: ['cctv', 'gatedEntry'],
+    amenities: ['fridge', 'parking', 'geyser', 'attached-bathroom', 'wardrobe'],
+    highlights: ['spacious', 'near-college'],
+    nearby: ADIKMET,
+    basics: [4, 2, 4, 2],
+  },
+  {
+    slug: 'gachibowli-coliving',
+    owner: 'demo',
+    near: 'IIIT-H',
+    title: 'Gachibowli Co-living for Students & Interns',
+    description:
+      'A modern co-living space for students and interns near IIIT Hyderabad. Air-conditioned rooms, housekeeping, a shared kitchen and a lounge. No curfew; entry is biometric.',
+    type: 'pg',
+    space: 'room',
+    gender: 'any',
+    locality: 'Gachibowli',
+    street: 'Telecom Nagar',
+    landmark: 'Near Gachibowli stadium junction',
+    pin: '500032',
+    city: 'Hyderabad',
+    lat: 17.44,
+    lng: 78.3555,
+    occ: [
+      [1, 14000, 28000, 1],
+      [2, 10500, 21000, 2],
+    ],
+    food: ['both', 2, 3000],
+    electricity: ['metered', 10],
+    wifi: 'free',
+    maintenance: 500,
+    closing: null,
+    visitors: 'daytime',
+    security: ['cctv', 'biometricEntry', 'guard', 'fireExit'],
+    amenities: [
+      'ac',
+      'wifi',
+      'housekeeping',
+      'washing-machine',
+      'fridge',
+      'lift',
+      'power-backup',
+      'attached-bathroom',
+      ...STD,
+    ],
+    highlights: ['furnished', 'near-college'],
+    nearby: GACHIBOWLI,
+    verified: true,
+  },
+  {
+    slug: 'gopanpally-boys-mess',
+    owner: 3,
+    near: 'UoH',
+    title: 'Gopanpally Boys Mess near HCU',
+    description:
+      'Budget shared rooms for University of Hyderabad students, with simple home-cooked meals twice a day. The HCU main gate is a short auto ride away.',
+    type: 'mess',
+    space: 'shared',
+    gender: 'male',
+    locality: 'Gopanpally',
+    street: 'Gopanpally Thanda Road',
+    landmark: 'Near Gopanpally bus stop',
+    pin: '500046',
+    city: 'Hyderabad',
+    lat: 17.4485,
+    lng: 78.315,
+    occ: [
+      [3, 4500, 4500, 3],
+      [4, 4000, 4000, 4],
+    ],
+    food: ['both', 2, 2200],
+    electricity: ['metered', 8],
+    closing: '22:30',
+    visitors: 'daytime',
+    security: ['cctv'],
+    amenities: ['ro-water', 'study-table'],
+    highlights: ['budget-friendly', 'homely-food'],
+    nearby: GOPANPALLY,
+  },
+  {
+    slug: 'madhapur-professionals-pg',
+    owner: 1,
+    near: 'HITEC City',
+    title: 'Madhapur PG for Working Professionals',
+    description:
+      'A fully furnished PG a short walk from HITEC City metro, for young professionals and interns working in HITEC City. Air-conditioned rooms, power backup and no curfew for night shifts.',
+    type: 'pg',
+    space: 'room',
+    gender: 'male',
+    locality: 'Madhapur',
+    street: 'Ayyappa Society Main Road',
+    landmark: 'Near Ayyappa Society junction',
+    pin: '500081',
+    city: 'Hyderabad',
+    lat: 17.4395,
+    lng: 78.393,
+    occ: [
+      [1, 13000, 26000, 1],
+      [2, 9500, 19000, 3],
+    ],
+    food: ['both', 2, 2800],
+    electricity: ['metered', 10],
+    wifi: 'free',
+    closing: null,
+    visitors: 'daytime',
+    security: ['cctv', 'biometricEntry', 'guard'],
+    amenities: ['ac', 'wifi', 'housekeeping', 'power-backup', 'lift', 'attached-bathroom', ...STD],
+    highlights: ['well-connected', 'furnished'],
+    nearby: MADHAPUR,
+  },
+  {
+    slug: 'kondapur-1bhk-draft',
+    owner: 'demo',
+    near: 'HITEC City',
+    title: '1BHK in Kondapur (draft)',
+    description:
+      'A compact 1BHK near Kondapur for one or two working professionals. Draft: the owner is still adding photos.',
+    type: 'flat',
+    space: 'entire',
+    gender: 'any',
+    locality: 'Kondapur',
+    street: 'Kondapur Main Road',
+    landmark: 'Near Kondapur bus stop',
+    pin: '500084',
+    city: 'Hyderabad',
+    lat: 17.462,
+    lng: 78.365,
+    occ: [[1, 15000, 30000, 1]],
+    food: ['none', 0, 0],
+    electricity: ['metered', 9],
+    closing: null,
+    visitors: 'any',
+    security: ['gatedEntry'],
+    amenities: ['geyser', 'parking'],
+    highlights: [],
+    nearby: KONDAPUR,
+    status: 'draft',
   },
 ];

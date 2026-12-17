@@ -3,6 +3,7 @@ import { listingStatusMail } from '../lib/mail/templates.js';
 import { Router } from 'express';
 import { isValidObjectId } from 'mongoose';
 import {
+  DEMO_OWNER_MAX_LISTINGS,
   MAX_MEDIA_PER_PROPERTY,
   haversineKm,
   mediaUploadFieldsSchema,
@@ -132,7 +133,20 @@ propertiesRouter.post(
   requireRole('owner'),
   asyncHandler(async (req, res) => {
     const input = parse(propertyDraftSchema, req.body);
-    const p = new Property({ ownerId: req.user!.id, status: 'draft' });
+    // The shared demo owner's listings go live without review (see PATCH /:id/status), so they
+    // are labelled as samples, capped, and wiped by `npm run demo:reset`.
+    const isDemo = Boolean(await User.exists({ _id: req.user!.id, isDemo: true }));
+    if (
+      isDemo &&
+      (await Property.countDocuments({ ownerId: req.user!.id })) >= DEMO_OWNER_MAX_LISTINGS
+    ) {
+      throw new HttpError(
+        409,
+        `The demo account can have at most ${DEMO_OWNER_MAX_LISTINGS} listings. Delete one first, or sign up as an owner.`,
+        'DEMO_LIMIT',
+      );
+    }
+    const p = new Property({ ownerId: req.user!.id, status: 'draft', isSample: isDemo });
     applyDraft(p, input);
     await p.save();
     res.status(201).json(toCard(p.toObject() as PropertyRecord));
@@ -261,12 +275,12 @@ propertiesRouter.patch(
     const { action, reason } = parse(statusActionSchema, req.body);
     const isAdmin = req.user!.role === 'admin';
     const p = await loadOwnedProperty(req, { allowAdmin: true });
-    applyStatusAction(
-      p,
-      action,
-      { role: req.user!.role, isOwner: String(p.ownerId) === req.user!.id && !isAdmin },
-      reason,
-    );
+    const isOwner = String(p.ownerId) === req.user!.id && !isAdmin;
+    const autoApprove =
+      isOwner &&
+      action === 'submit' &&
+      Boolean(await User.exists({ _id: req.user!.id, isDemo: true }));
+    applyStatusAction(p, action, { role: req.user!.role, isOwner, autoApprove }, reason);
     await p.save();
     if (isAdmin && (action === 'approve' || action === 'reject')) {
       const owner = await User.findById(p.ownerId).select('name email').lean();

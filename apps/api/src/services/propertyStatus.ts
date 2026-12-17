@@ -32,7 +32,8 @@ const allowed: Record<StatusAction, { role: 'owner' | 'admin'; from: string[] }>
 export function applyStatusAction(
   p: PropertyDoc,
   action: StatusAction,
-  actor: { role: string; isOwner: boolean },
+  /** autoApprove: skip admin review on submit (AUTO_APPROVE, or the shared demo owner). */
+  actor: { role: string; isOwner: boolean; autoApprove?: boolean },
   reason?: string,
 ) {
   const rule = allowed[action];
@@ -51,7 +52,7 @@ export function applyStatusAction(
   switch (action) {
     case 'submit':
       assertPublishable(p);
-      p.status = env.AUTO_APPROVE ? 'live' : 'pending';
+      p.status = env.AUTO_APPROVE || actor.autoApprove ? 'live' : 'pending';
       p.rejectionReason = undefined;
       if (p.status === 'live') p.publishedAt = new Date();
       break;

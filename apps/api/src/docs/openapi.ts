@@ -19,7 +19,7 @@ export function buildOpenApi() {
       title: 'Nestville API',
       version: '1.0.0',
       description:
-        'Broker-free messes, PGs and flats near colleges and offices in Kolkata. All paths are under /api/v1. ' +
+        'Broker-free messes, PGs and flats near colleges and offices in Kolkata and Hyderabad. All paths are under /api/v1. ' +
         'Log in with POST /auth/login and send the access token as "Authorization: Bearer <token>"; ' +
         'the refresh token lives in an httpOnly cookie scoped to /api/v1/auth. Errors look like ' +
         '{ "error": { "code", "message", "fields"?: [{ "path", "message" }] } }.',

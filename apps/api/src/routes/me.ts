@@ -5,7 +5,7 @@ import { Property } from '../models/Property.js';
 import { assertId } from '../services/propertyAccess.js';
 import { toCard, type PropertyRecord } from '../services/propertyView.js';
 import { asyncHandler } from '../lib/asyncHandler.js';
-import { notFound } from '../lib/httpError.js';
+import { HttpError, notFound } from '../lib/httpError.js';
 import { parse } from '../lib/validate.js';
 import { toPublicUser } from '../lib/serializers.js';
 import { requireAuth } from '../middleware/auth.js';
@@ -28,6 +28,15 @@ meRouter.patch(
     const input = parse(updateMeSchema, req.body);
     const user = await User.findById(req.user!.id);
     if (!user) throw notFound('User');
+    const renaming = input.name !== undefined && input.name !== user.name;
+    const rephoning = input.phone !== undefined && input.phone !== user.phone;
+    if (user.isDemo && (renaming || rephoning)) {
+      throw new HttpError(
+        403,
+        "The demo account's name and phone can't be changed. Sign up to try it with your own account.",
+        'DEMO_ACCOUNT',
+      );
+    }
     if (input.name !== undefined) user.name = input.name;
     if (input.phone !== undefined) user.phone = input.phone;
     if (input.tenantProfile && user.role === 'tenant')

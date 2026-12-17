@@ -39,6 +39,8 @@ export interface PublicUser {
   phone: string | null;
   role: Role;
   emailVerified: boolean;
+  /** Shared public demo account: name, phone and password can't be changed. */
+  isDemo: boolean;
   tenantProfile: {
     occupation: Occupation;
     gender?: PersonGender;

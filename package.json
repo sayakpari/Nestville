@@ -2,7 +2,7 @@
   "name": "nestville",
   "private": true,
   "version": "1.0.0",
-  "description": "Broker-free accommodation finder for students and working professionals in Kolkata",
+  "description": "Broker-free accommodation finder for students and working professionals in Kolkata and Hyderabad",
   "type": "module",
   "workspaces": [
     "packages/*",
@@ -20,6 +20,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "seed": "npm run seed -w @nestville/api",
+    "demo:reset": "npm run demo:reset -w @nestville/api",
     "prepare": "husky",
     "e2e": "npm run e2e -w @nestville/web",
     "clean": "rimraf apps/api/dist apps/web/dist apps/api/uploads apps/api/tmp"

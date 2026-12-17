@@ -13,6 +13,7 @@ import { HttpError } from '../lib/httpError.js';
 import { parse } from '../lib/validate.js';
 import { toPublicUser } from '../lib/serializers.js';
 import {
+  DEMO_MAX_SESSIONS,
   MAX_SESSIONS,
   REFRESH_COOKIE,
   hashRefreshToken,
@@ -37,7 +38,10 @@ export const authRouter = Router();
 let dummyHash: Promise<string> | undefined;
 const getDummyHash = () => (dummyHash ??= bcrypt.hash('not-a-real-password', BCRYPT_COST));
 
-/** Issues an access token + a new refresh-token session (cookie), keeping at most 5 sessions. */
+/**
+ * Issues an access token + a new refresh-token session (cookie), keeping at most 5 sessions
+ * (100 for the shared demo accounts, so one visitor signing in doesn't sign out the others).
+ */
 async function issueSession(
   user: UserDoc,
   res: Response,
@@ -47,7 +51,7 @@ async function issueSession(
   const now = Date.now();
   const sessions = (user.refreshTokens ?? [])
     .filter((s) => s.hash !== replaceHash && s.expiresAt.getTime() > now)
-    .slice(-(MAX_SESSIONS - 1));
+    .slice(-((user.isDemo ? DEMO_MAX_SESSIONS : MAX_SESSIONS) - 1));
   user.set('refreshTokens', [...sessions, { hash, expiresAt }]);
   await user.save();
   res.cookie(REFRESH_COOKIE, token, refreshCookieOptions());
@@ -145,7 +149,8 @@ authRouter.post(
   asyncHandler(async (req, res) => {
     const { email } = parse(forgotPasswordSchema, req.body);
     const user = await User.findOne({ email });
-    if (user) {
+    // Demo accounts share a public password that must not be changed.
+    if (user && !user.isDemo) {
       const token = randomToken();
       user.set({
         resetTokenHash: sha256(token),
@@ -168,7 +173,7 @@ authRouter.post(
       resetTokenHash: sha256(token),
       resetExpires: { $gt: new Date() },
     }).select('+resetTokenHash');
-    if (!user)
+    if (!user || user.isDemo)
       throw new HttpError(400, 'This reset link is invalid or has expired', 'INVALID_TOKEN');
     user.set({
       passwordHash: await bcrypt.hash(password, BCRYPT_COST),

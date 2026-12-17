@@ -1,26 +1,27 @@
-import { existsSync, readFileSync } from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import bcrypt from 'bcrypt';
-import sharp from 'sharp';
-import type { Types } from 'mongoose';
 import { env, isProd } from '../config/env.js';
 import {
-  Agreement,
   ContactMessage,
   Enquiry,
   Institution,
   Property,
   Report,
   Review,
+  Agreement,
   User,
 } from '../models/index.js';
-import { getStorage, type StoredFile } from '../lib/storage.js';
-import { canonicalAgreement, generateTerms, signatureHash } from '../services/agreementTerms.js';
 import { recalcRating } from '../services/ratings.js';
+import { seedDemo } from './demo.js';
 import { INSTITUTIONS } from './institutions.js';
-import { SAMPLE_PROPERTIES, type SampleSpec } from './properties.js';
-import { PALETTES, SCENES, renderPlaceholder } from './placeholders.js';
+import { SAMPLE_PROPERTIES } from './properties.js';
+import {
+  createAgreement,
+  createEnquiry,
+  daysAgo,
+  toPropertyDoc,
+  uploadSampleMedia,
+  type AgreementSeedStatus,
+} from './shared.js';
 
 export interface SeedOptions {
   log?: (msg: string) => void;
@@ -33,20 +34,6 @@ export const SEED_EMAILS = {
 } as const;
 
 const DEV_DEFAULT_PASSWORD = 'Nestville@123';
-
-/** apps/api, found by walking up from this file (works from src/ and from the dist/ bundle). */
-function apiRoot(): string {
-  let dir = path.dirname(fileURLToPath(import.meta.url));
-  for (let i = 0; i < 5; i++) {
-    const pkg = path.join(dir, 'package.json');
-    if (existsSync(pkg) && readFileSync(pkg, 'utf8').includes('"@nestville/api"')) return dir;
-    dir = path.dirname(dir);
-  }
-  throw new Error('Could not find the apps/api folder');
-}
-
-const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000);
-const daysFromNow = (n: number) => new Date(Date.now() + n * 86_400_000);
 
 const REVIEWERS = [
   'Sneha Banerjee',
@@ -83,167 +70,11 @@ const REVIEW_TEXTS: Record<number, string[]> = {
   3: ['Decent for the price, but the water supply in the mornings could be better.'],
 };
 
-/** Upload (or overwrite) the shared sample images once and return their URLs. */
-async function uploadSampleMedia(log: (m: string) => void) {
-  const storage = getStorage();
-  const assets = path.join(apiRoot(), 'src', 'seed', 'assets');
-  const carousel: StoredFile[] = [];
-  for (let i = 1; i <= 15; i++) {
-    const file = path.join(assets, 'carousel', `carousel-${String(i).padStart(2, '0')}.jpg`);
-    if (!existsSync(file)) continue;
-    const data = await sharp(file).resize({ width: 640 }).webp({ quality: 82 }).toBuffer();
-    carousel.push(
-      await storage.put(data, {
-        contentType: 'image/webp',
-        folder: 'samples',
-        name: `carousel-${i}`,
-      }),
-    );
-  }
-  const placeholders: StoredFile[][] = []; // [palette][scene]
-  for (let pi = 0; pi < PALETTES.length; pi++) {
-    const row: StoredFile[] = [];
-    for (const scene of SCENES) {
-      const data = await renderPlaceholder(scene, pi);
-      row.push(
-        await storage.put(data, {
-          contentType: 'image/webp',
-          folder: 'samples',
-          name: `ph-${scene}-${pi}`,
-        }),
-      );
-    }
-    placeholders.push(row);
-  }
-  const tours: StoredFile[] = [];
-  for (const n of [1, 2]) {
-    const file = path.join(assets, `tour-room-${n}.jpg`);
-    if (!existsSync(file)) continue;
-    tours.push(
-      await storage.put(readFileSync(file), {
-        contentType: 'image/jpeg',
-        folder: 'samples',
-        name: `tour-room-${n}`,
-      }),
-    );
-  }
-  log(
-    `  images: ${carousel.length} carousel, ${placeholders.length * SCENES.length} generated, ${tours.length} panoramas (${storage.kind})`,
-  );
-  return { carousel, placeholders, tours };
-}
-
-function photosFor(
-  index: number,
-  media: Awaited<ReturnType<typeof uploadSampleMedia>>,
-  status: string,
-) {
-  const palette = media.placeholders[index % media.placeholders.length] ?? [];
-  const scenes = palette.length
-    ? [0, 1, 2, 3, 4, 5].map((k) => palette[(index + k) % palette.length]!)
-    : [];
-  const cover = media.carousel[index];
-  const list = cover ? [cover, ...scenes.slice(0, 3)] : scenes.slice(0, 4);
-  return (status === 'draft' ? list.slice(0, 1) : list).map((m) => ({ url: m.url, key: m.key }));
-}
-
-function toPropertyDoc(
-  spec: SampleSpec,
-  index: number,
-  ownerId: Types.ObjectId,
-  institutionId: Types.ObjectId | undefined,
-  media: Awaited<ReturnType<typeof uploadSampleMedia>>,
-) {
-  const status = spec.status ?? 'live';
-  const wifi = spec.wifi !== undefined;
-  const beds = spec.occ.reduce((s, o) => s + o[0], 0);
-  return {
-    ownerId,
-    title: spec.title,
-    description: spec.description,
-    type: spec.type,
-    brokerFree: true,
-    space: spec.space,
-    gender: spec.gender,
-    highlights: spec.highlights,
-    basics: spec.basics
-      ? {
-          guests: spec.basics[0],
-          bedrooms: spec.basics[1],
-          beds: spec.basics[2],
-          bathrooms: spec.basics[3],
-        }
-      : {
-          guests: beds,
-          bedrooms: spec.occ.length,
-          beds,
-          bathrooms: Math.max(1, Math.ceil(beds / 4)),
-        },
-    occupancy: spec.occ.map(([sharing, rent, deposit, bedsAvailable]) => ({
-      sharing,
-      rent,
-      deposit,
-      bedsAvailable,
-    })),
-    address: {
-      line1: `${10 + ((index * 7) % 80)}/${1 + (index % 4)}`,
-      street: spec.street,
-      landmark: spec.landmark,
-      locality: spec.locality,
-      city: spec.city ?? 'Kolkata',
-      state: 'West Bengal',
-      pin: spec.pin,
-    },
-    location: { type: 'Point', coordinates: [spec.lng, spec.lat] },
-    nearestInstitutionId: institutionId ?? null,
-    photos: photosFor(index, media, status),
-    tour360: spec.tour
-      ? media.tours.map((t, k) => ({
-          url: t.url,
-          key: t.key,
-          roomLabel: k === 0 ? 'Bedroom' : 'Common area',
-        }))
-      : [],
-    videoUrl: spec.videoUrl ?? null,
-    rules: {
-      closingTime: spec.closing,
-      visitors: spec.visitors,
-      overnightGuests: spec.visitors === 'any',
-      smoking: false,
-      alcohol: spec.type === 'flat',
-      quietHours: spec.type === 'flat' ? undefined : '22:30 – 06:30',
-      otherRules: spec.type === 'mess' ? ['Inform the mess manager before skipping a meal.'] : [],
-    },
-    security: {
-      cctv: spec.security.includes('cctv'),
-      guard: spec.security.includes('guard'),
-      gatedEntry: spec.security.includes('gatedEntry'),
-      biometricEntry: spec.security.includes('biometricEntry'),
-      femaleCaretaker: spec.security.includes('femaleCaretaker'),
-      fireExit: spec.security.includes('fireExit'),
-    },
-    utilities: {
-      electricity: spec.electricity === 'included' ? 'included' : 'metered',
-      ratePerUnit: spec.electricity === 'included' ? undefined : spec.electricity[1],
-      inverterBackup: spec.inverter !== undefined,
-      inverterCharge: spec.inverter,
-      wifi,
-      wifiCharge: spec.wifi === 'free' ? 0 : spec.wifi,
-      water24x7: true,
-    },
-    food: { type: spec.food[0], mealsPerDay: spec.food[1], chargeMonthly: spec.food[2] },
-    amenities: [...new Set(spec.amenities)],
-    maintenanceMonthly: spec.maintenance ?? 0,
-    nearby: spec.nearby.map(([kind, name, distanceKm]) => ({ kind, name, distanceKm })),
-    status,
-    verified: Boolean(spec.verified),
-    views: status === 'live' ? 40 + ((index * 37) % 260) : 0,
-    isSample: true,
-    publishedAt: status === 'live' ? daysAgo(index * 2 + 1) : undefined,
-  };
-}
-
-/** Fills the database with demo data. Safe to re-run: it replaces earlier sample data. */
+/**
+ * Fills the database with sample data, then the public demo accounts (demo.ts). Safe to re-run:
+ * it replaces earlier sample data. Sample accounts get SEED_PASSWORD (required outside
+ * development); the demo accounts always get the public DEMO_PASSWORD.
+ */
 export async function seedDatabase({ log = () => undefined }: SeedOptions = {}): Promise<void> {
   const started = Date.now();
   const password = env.SEED_PASSWORD ?? (isProd ? undefined : DEV_DEFAULT_PASSWORD);
@@ -264,7 +95,7 @@ export async function seedDatabase({ log = () => undefined }: SeedOptions = {}):
         $set: {
           name: i.name,
           type: i.type,
-          city: i.address.includes('Howrah') ? 'Howrah' : 'Kolkata',
+          city: 'city' in i ? i.city : i.address.includes('Howrah') ? 'Howrah' : 'Kolkata',
           address: i.address,
           location: { type: 'Point', coordinates: [i.lng, i.lat] },
         },
@@ -347,19 +178,32 @@ export async function seedDatabase({ log = () => undefined }: SeedOptions = {}):
     ContactMessage.deleteMany({ email: /@example\.com$/ }),
   ]);
 
-  // Properties.
+  // Properties of the sample owners (the demo owner's are added by seedDemo below).
   const media = await uploadSampleMedia(log);
-  const docs = SAMPLE_PROPERTIES.map((spec, i) =>
-    toPropertyDoc(spec, i, owners[spec.owner - 1]!._id, institutions.get(spec.near)?._id, media),
+  const specs = SAMPLE_PROPERTIES.map((spec, index) => ({ spec, index })).filter(
+    (x): x is { spec: typeof x.spec & { owner: 1 | 2 | 3 }; index: number } =>
+      x.spec.owner !== 'demo',
+  );
+  const docs = specs.map(({ spec, index }) =>
+    toPropertyDoc(
+      spec,
+      index,
+      owners[spec.owner - 1]!._id,
+      institutions.get(spec.near)?._id,
+      media,
+    ),
   );
   const inserted = await Property.insertMany(docs);
   // Spread creation dates out so "newest" sorting means something (createdAt is immutable in Mongoose).
   await Property.collection.bulkWrite(
-    inserted.map((p, i) => ({
-      updateOne: { filter: { _id: p._id }, update: { $set: { createdAt: daysAgo(i * 2 + 1) } } },
+    inserted.map((p, k) => ({
+      updateOne: {
+        filter: { _id: p._id },
+        update: { $set: { createdAt: daysAgo(specs[k]!.index * 2 + 1) } },
+      },
     })),
   );
-  const bySlug = new Map(SAMPLE_PROPERTIES.map((s, i) => [s.slug, inserted[i]!]));
+  const bySlug = new Map(specs.map(({ spec }, k) => [spec.slug, inserted[k]!]));
   const prop = (slug: string) => {
     const p = bySlug.get(slug);
     if (!p) throw new Error(`Unknown sample property ${slug}`);
@@ -367,25 +211,12 @@ export async function seedDatabase({ log = () => undefined }: SeedOptions = {}):
   };
 
   // Enquiries.
-  const enquiry = async (
+  const enquiry = (
     slug: string,
     tenant: typeof tenant1,
     status: 'open' | 'replied' | 'closed',
     thread: [who: 'tenant' | 'owner', text: string][],
-  ) => {
-    const p = prop(slug);
-    await Enquiry.create({
-      propertyId: p._id,
-      tenantId: tenant._id,
-      ownerId: p.ownerId,
-      status,
-      messages: thread.map(([who, text], k) => ({
-        from: who === 'tenant' ? tenant._id : p.ownerId,
-        text,
-        at: new Date(Date.now() - (thread.length - k) * 3_600_000 * 5),
-      })),
-    });
-  };
+  ) => createEnquiry(prop(slug), tenant, status, thread);
   await enquiry('garia-annapurna-girls-pg', tenant1, 'replied', [
     ['tenant', 'Hi, is a bed in the 3-sharing room available from next month? I study at NSEC.'],
     ['owner', 'Yes, one bed is free from the 1st. You can visit any day between 10 am and 6 pm.'],
@@ -405,63 +236,15 @@ export async function seedDatabase({ log = () => undefined }: SeedOptions = {}):
 
   // Agreements, one in every state.
   type Party = typeof tenant1;
-  const agreement = async (
+  const agreement = (
     slug: string,
     tenant: Party,
-    status: 'requested' | 'approved' | 'rejected' | 'signed' | 'cancelled',
-    opts: {
-      sharing?: number;
-      startDaysAgo?: number;
-      months?: number;
-      cancelledBy?: 'tenant' | 'owner';
-      reason?: string;
-    } = {},
+    status: AgreementSeedStatus,
+    opts: Parameters<typeof createAgreement>[4] = {},
   ) => {
     const p = prop(slug);
-    const option =
-      p.occupancy.find((o) => o.sharing === opts.sharing) ?? p.occupancy[p.occupancy.length - 1]!;
-    const base = {
-      propertyId: p._id,
-      ownerId: p.ownerId,
-      tenantId: tenant._id,
-      sharing: option.sharing,
-      rent: option.rent,
-      deposit: option.deposit ?? 0,
-      startDate: opts.startDaysAgo !== undefined ? daysAgo(opts.startDaysAgo) : daysFromNow(14),
-      durationMonths: opts.months ?? 11,
-      noticeDays: 30,
-    };
-    const a = new Agreement({
-      ...base,
-      terms: generateTerms(p, { ...base, noticeDays: 30 }),
-      status,
-      rejectionReason:
-        status === 'rejected' ? (opts.reason ?? 'The room is no longer available.') : undefined,
-      cancelledBy:
-        status === 'cancelled'
-          ? opts.cancelledBy === 'owner'
-            ? p.ownerId
-            : tenant._id
-          : undefined,
-    });
-    if (status === 'signed') {
-      const canonical = canonicalAgreement(a);
-      const tAt = new Date(base.startDate.getTime() - 3 * 86_400_000);
-      const oAt = new Date(base.startDate.getTime() - 2 * 86_400_000);
-      const owner = owners.find((o) => String(o._id) === String(p.ownerId))!;
-      a.tenantSignature = {
-        name: tenant.name,
-        at: tAt,
-        hash: signatureHash(canonical, tenant.name, tAt),
-      };
-      a.ownerSignature = {
-        name: owner.name,
-        at: oAt,
-        hash: signatureHash(canonical, owner.name, oAt),
-      };
-    }
-    await a.save();
-    return a;
+    const owner = owners.find((o) => String(o._id) === String(p.ownerId))!;
+    return createAgreement(p, tenant, owner, status, opts);
   };
   await agreement('garia-annapurna-girls-pg', tenant1, 'signed', { sharing: 3, startDaysAgo: 120 });
   await agreement('patuli-ladies-hostel', tenant1, 'requested', { sharing: 3 });
@@ -573,4 +356,6 @@ export async function seedDatabase({ log = () => undefined }: SeedOptions = {}):
   for (const o of owners) log(`  owner   ${o.email}`);
   log(`  tenant  ${tenant1.email}  (student, NSEC)`);
   log(`  tenant  ${tenant2.email}  (professional, Sector V)`);
+
+  await seedDemo({ log, media });
 }
